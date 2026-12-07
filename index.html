@@ -103,8 +103,16 @@
   .b audio{ width:260px; max-width:100%; }
   .dl{ display:inline-block; margin-top:6px; font-size:11px; }
   .composer{ display:flex; gap:10px; align-items:flex-end; padding:12px 20px 16px; border-top:1px solid var(--line); }
-  .composer textarea{ flex:1; resize:none; max-height:140px; border:0; outline:0; border-radius:20px; padding:12px 16px; background:var(--bg); color:var(--text); font:inherit;
+  /* [pill] barra de escribir igual que la app: lupa y emoji a la izquierda, adjuntar y camara a la derecha */
+  .pill{ flex:1; min-width:0; display:flex; align-items:flex-end; gap:2px; padding:2px 6px; border-radius:24px; background:var(--bg);
     box-shadow:inset 3px 3px 7px var(--sh-d), inset -3px -3px 7px var(--sh-l); }
+  .pill textarea{ flex:1; min-width:0; resize:none; max-height:140px; border:0; outline:0; border-radius:0; padding:11px 8px; background:transparent; color:var(--text); font:inherit; box-shadow:none; }
+  .pbtn{ width:34px; height:42px; flex:none; border:0; background:transparent; color:var(--text); opacity:.78; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; }
+  .pbtn:hover,.pbtn.on{ opacity:1; }
+  .pbtn svg{ width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
+  .pill-r{ display:inline-flex; }
+  .composer.has-text #srchBtn{ display:none; }
+  .composer.srch #emoBtn, .composer.srch .pill-r{ display:none; }
   #banner{ background:var(--accent); color:var(--bg); text-align:center; font-size:13px; padding:6px 10px; }
   #toast{ position:fixed; left:50%; bottom:28px; transform:translateX(-50%); background:var(--text); color:var(--bg); padding:9px 18px; border-radius:20px; font-size:13.5px; opacity:0; transition:opacity .25s; pointer-events:none; z-index:9; }
   #toast.on{ opacity:.95; }
@@ -181,13 +189,47 @@
   .pdfin{ padding:9px 12px; }
   .pdfin .nm{ font-weight:600; font-size:var(--msgfs); word-break:break-all; }
   .pdfin .sz{ font-size:calc(var(--msgfs) - 2.5px); color:var(--muted); }
-  .conv-head .iconbtn.aa{ margin-left:auto; }
+  .head-acts{ margin-left:auto; display:flex; gap:8px; flex:none; }
+  .conv-head .tx{ min-width:0; flex:1; } .conv-head .nm,.conv-head .sub{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  @media (max-width:760px){ .conv-head{ padding:10px 10px; gap:8px; } .head-acts{ gap:5px; } .head-acts .iconbtn{ width:34px; height:34px; } .composer{ padding:10px 10px 14px; gap:8px; } }
   #mdl .opt{ display:flex; align-items:center; gap:12px; width:100%; border:0; background:transparent; text-align:left; padding:11px 12px; border-radius:14px; font-size:15px; color:var(--text); }
   #mdl .opt:hover{ background:rgba(127,127,127,.12); }
   #mdl .opt svg{ width:18px; height:18px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; flex:none; }
   #meBrand{ min-width:0; line-height:1.25; }
   #meNm{ white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .brand-sub{ font-size:9px; letter-spacing:.42em; opacity:.7; margin-top:2px; }
+  /* [aro] aro de progreso: se llena con el avance; girando cuando no se sabe cuanto falta */
+  .pring{ position:relative; width:38px; height:38px; flex:none; display:inline-flex; align-items:center; justify-content:center; }
+  .pring svg{ width:100%; height:100%; transform:rotate(-90deg); overflow:visible; }
+  .pring circle{ fill:none; stroke-width:3; stroke-linecap:round; }
+  .pring .rb{ stroke:var(--accent); opacity:.22; }
+  .pring .rf{ stroke:var(--accent); stroke-dasharray:100.53; transition:stroke-dashoffset .3s ease; }
+  .pring b{ position:absolute; font-size:9px; font-weight:600; color:var(--text); letter-spacing:.2px; }
+  .pring.spin svg{ animation:pspin 1s linear infinite; }
+  @keyframes pspin{ from{ transform:rotate(-90deg); } to{ transform:rotate(270deg); } }
+  .pdfth .pring{ width:46px; height:46px; }
+  .b.up .card{ cursor:default; } .b.up.err .sz{ color:#b4483a; } .b.up.err .card{ cursor:pointer; }
+  /* [buscar] panel de busqueda del chat (igual que la app) */
+  #srch{ flex:1; min-height:0; display:flex; flex-direction:column; }
+  .srch-top{ flex:none; display:flex; align-items:center; gap:8px; padding:10px 20px 4px; }
+  .srch-top input{ flex:1; min-width:0; border:0; outline:0; border-radius:22px; padding:12px 18px; background:var(--bg); color:var(--text); font:inherit;
+    box-shadow:inset 3px 3px 7px var(--sh-d), inset -3px -3px 7px var(--sh-l); }
+  #srchTabs{ flex:none; display:flex; gap:4px; overflow-x:auto; padding:6px 20px; scrollbar-width:none; }
+  #srchTabs button{ flex:none; border:0; background:none; color:var(--text); font-size:12px; letter-spacing:.08em; padding:8px 14px; border-radius:14px; opacity:.5; }
+  #srchTabs button.on{ opacity:1; box-shadow:inset 2px 2px 5px var(--sh-d), inset -2px -2px 5px var(--sh-l); }
+  #srchList{ flex:1; min-height:0; overflow:auto; padding:2px 14px 12px; }
+  .srch-empty{ text-align:center; color:var(--muted); font-size:13px; padding:36px 18px; }
+  .srow{ display:flex; align-items:center; gap:12px; padding:9px 8px; border-radius:16px; cursor:pointer; }
+  .srow:hover{ background:rgba(127,127,127,.09); }
+  .sth{ flex:none; width:46px; height:46px; border-radius:8px; overflow:hidden; display:flex; align-items:center; justify-content:center; color:var(--muted); background:var(--bg);
+    box-shadow:inset 2px 2px 5px var(--sh-d), inset -2px -2px 5px var(--sh-l); }
+  .sth svg{ width:22px; height:22px; stroke:currentColor; fill:none; stroke-width:1.3; stroke-linecap:round; stroke-linejoin:round; }
+  .sth img{ width:100%; height:100%; object-fit:cover; display:block; }
+  .stx{ flex:1; min-width:0; } .st1{ font-size:14px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .st2{ font-size:11px; color:var(--muted); margin-top:3px; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+  .st1 mark{ background:none; color:var(--accent); font-weight:600; }
+  .b.hit{ animation:bHit 2s ease-out 1; }
+  @keyframes bHit{ 0%,65%{ outline:1.5px solid var(--accent); outline-offset:3px; } 100%{ outline:1.5px solid transparent; outline-offset:3px; } }
 </style>
 </head>
 <body>
@@ -229,17 +271,33 @@
       <div class="conv-head">
         <button class="iconbtn back" id="backBtn" aria-label="Atrás"><svg viewBox="0 0 24 24"><polyline points="15 5 8 12 15 19"/></svg></button>
         <div class="av" id="cAv"></div>
-        <div><div class="nm" id="cNm"></div><div class="sub" id="cSub"></div></div>
-        <button class="iconbtn aa" id="fsBtn" title="Tamaño de letra" aria-label="Tamaño de letra"><svg viewBox="0 0 24 24"><path d="M3 19l5-13 5 13"/><line x1="4.8" y1="14" x2="11.2" y2="14"/><path d="M13.5 19l3.5-8.5 3.5 8.5"/><line x1="14.7" y1="16.5" x2="19.3" y2="16.5"/></svg></button>
+        <div class="tx"><div class="nm" id="cNm"></div><div class="sub" id="cSub"></div></div>
+        <div class="head-acts">
+          <button class="iconbtn" id="fsBtn" title="Tamaño de letra" aria-label="Tamaño de letra"><svg viewBox="0 0 24 24"><path d="M3 19l5-13 5 13"/><line x1="4.8" y1="14" x2="11.2" y2="14"/><path d="M13.5 19l3.5-8.5 3.5 8.5"/><line x1="14.7" y1="16.5" x2="19.3" y2="16.5"/></svg></button>
+          <button class="iconbtn" id="lockBtn" title="Poner clave" aria-label="Poner clave"><svg viewBox="0 0 24 24"><rect x="5" y="11" width="14" height="9" rx="2"/><path d="M8 11V8a4 4 0 0 1 8 0v3"/></svg></button>
+          <button class="iconbtn" id="delBtn" title="Eliminar" aria-label="Eliminar"><svg viewBox="0 0 24 24"><path d="M4.5 7h15"/><path d="M9.5 7V4.5h5V7"/><path d="M6.5 7l1 12.5h9l1-12.5"/><path d="M10 11v5M14 11v5"/></svg></button>
+          <button class="iconbtn" id="archBtn" title="Archivar" aria-label="Archivar"><svg viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="4.5" rx="1"/><path d="M5 8.5V19a1 1 0 0 0 1 1h12a1 1 0 0 0 1-1V8.5"/><line x1="10" y1="12.5" x2="14" y2="12.5"/></svg></button>
+        </div>
       </div>
       <div id="msgs"></div>
+      <div id="srch" class="hidden">
+        <div class="srch-top"><input id="srchIn" type="text" placeholder="Buscar en el chat" autocomplete="off"><button class="iconbtn" id="srchX" title="Cerrar búsqueda" aria-label="Cerrar búsqueda" type="button"><svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg></button></div>
+        <div id="srchTabs"></div>
+        <div id="srchList"></div>
+      </div>
       <div id="emoPanel"><div id="emoTabs"></div><div id="emoGrid"></div></div>
       <div id="rpBar" class="hidden"></div>
-      <div class="composer">
-        <button class="iconbtn" id="attBtn" title="Adjuntar archivo" aria-label="Adjuntar"><svg viewBox="0 0 24 24"><path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.5 17.2a1.7 1.7 0 0 1-2.4-2.4L14.5 7.5"/></svg></button>
-        <input type="file" id="file" class="hidden" multiple>
-        <button class="iconbtn" id="emoBtn" title="Emojis" aria-label="Emojis" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14a4.5 4.5 0 0 0 7 0"/><line x1="9" y1="9.5" x2="9" y2="9.6"/><line x1="15" y1="9.5" x2="15" y2="9.6"/></svg></button>
-        <textarea id="txt" rows="1" placeholder="Escribe un mensaje"></textarea>
+      <div class="composer" id="composer">
+        <div class="pill">
+          <button class="pbtn" id="srchBtn" title="Buscar en el chat" aria-label="Buscar en el chat" type="button"><svg viewBox="0 0 24 24"><circle cx="10.5" cy="10.5" r="6.5"/><line x1="15.3" y1="15.3" x2="20" y2="20"/></svg></button>
+          <button class="pbtn" id="emoBtn" title="Emojis" aria-label="Emojis" type="button"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M8.5 14a4.5 4.5 0 0 0 7 0"/><line x1="9" y1="9.5" x2="9" y2="9.6"/><line x1="15" y1="9.5" x2="15" y2="9.6"/></svg></button>
+          <textarea id="txt" rows="1" placeholder="Escribe un mensaje"></textarea>
+          <div class="pill-r">
+            <button class="pbtn" id="attBtn" title="Adjuntar archivo" aria-label="Adjuntar" type="button"><svg viewBox="0 0 24 24"><path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.5 17.2a1.7 1.7 0 0 1-2.4-2.4L14.5 7.5"/></svg></button>
+            <button class="pbtn" id="camBtn" title="Cámara" aria-label="Cámara" type="button"><svg viewBox="0 0 24 24"><path d="M4 8.5A1.5 1.5 0 0 1 5.5 7H8l1.4-2h5.2L16 7h2.5A1.5 1.5 0 0 1 20 8.5v9a1.5 1.5 0 0 1-1.5 1.5h-13A1.5 1.5 0 0 1 4 17.5z"/><circle cx="12" cy="13" r="3.4"/></svg></button>
+          </div>
+          <input type="file" id="file" class="hidden" multiple>
+        </div>
         <button class="iconbtn" id="sendBtn" title="Enviar" aria-label="Enviar"><svg viewBox="0 0 24 24"><path d="M4 12l16-8-6 16-2.5-6.5z"/></svg></button>
       </div>
     </div>
@@ -463,7 +521,7 @@ function drawQR(canvas, text){
 }
 
 /* ---------- estado ---------- */
-const S = { sid: '', key: null, ack: 0, chats: {}, me: { name: '', photo: '' }, open: '', lastPhone: 0, ready: false, media: {}, reqs: {}, showArch: false, q: '' };
+const S = { sid: '', key: null, ack: 0, chats: {}, me: { name: '', photo: '' }, open: '', lastPhone: 0, ready: false, media: {}, reqs: {}, showArch: false, q: '', prog: {}, up: [], upUsed: {} };
 let pair = null, loopT = 0, pingT = 0;
 
 /* [robusto] La sesion se guarda en localStorage Y en IndexedDB (copia). Solo se borra al cerrar sesion a proposito
@@ -637,11 +695,11 @@ function handle0(o){
     c.name = m.name; c.group = !!m.group; c.ts = m.ts || 0; c.unread = m.unread || 0; c.pinned = !!m.pinned; c.archived = !!m.archived; c.tag = c.group ? '' : String(m.tag || '').slice(0, 20);
     if(m.photo !== undefined) c.photo = m.photo;
     if(S.open === c.id && c.unread){ c.unread = 0; send({ t: 'read', cid: c.id }).catch(function(){}); }
-    mergeMsgs(c, o.ms); renderList(); if(S.open === c.id) renderMsgs(true); updateTitle(); return;
+    mergeMsgs(c, o.ms); upCheck(c); renderList(); if(S.open === c.id) renderMsgs(true); updateTitle(); return;
   }
   if(t === 'msg'){
     const c = chatOf(o.cid); if(o.c){ c.name = o.c.name; c.ts = o.c.ts || c.ts; }
-    mergeMsgs(c, [o.m], o.tmp); renderList(); if(S.open === c.id) renderMsgs(true); return;
+    mergeMsgs(c, [o.m], o.tmp); upCheck(c); renderList(); if(S.open === c.id) renderMsgs(true); return;
   }
   if(t === 'st'){
     const c = S.chats[o.cid]; if(!c) return;
@@ -655,22 +713,24 @@ function handle0(o){
   if(t === 'older'){
     const c = S.chats[o.cid]; if(!c) return;
     c.more = !!o.more && (o.ms || []).length > 0; mergeMsgs(c, o.ms);
-    if(S.open === c.id) renderMsgs('keep'); return;
+    if(S.open === c.id){ renderMsgs('keep'); if(srchIsOpen) srchRun(); } return;
   }
   if(t === 'gone'){ const c = S.chats[o.cid]; if(c) dropMsgs(c, o.mids || []); return; }
   if(t === 'chatgone'){        /* [delsync] el telefono elimino (o bloqueo con candado) este chat */
     const c = S.chats[o.cid]; if(!c) return;
     c.msgs.forEach(function(m){ try{ dropMedia(m.id); }catch(e){} });
     delete S.chats[o.cid];
-    if(S.open === o.cid){
-      S.open = null; S.sel = null; try{ selBar(); }catch(e){} try{ ctxClose(); }catch(e){}
-      document.body.classList.remove('conv');
-      $('conv').classList.add('hidden'); $('conv').style.display = 'none';
-      $('empty').classList.remove('hidden'); $('empty').style.display = '';
-    }
+    if(S.open === o.cid) leaveConv();
     renderList(); return;
   }
   if(t === 'lockres'){ lockRes(o); return; }
+  if(t === 'cactres'){
+    if(o.act === 'lock'){
+      if(o.ok){ toast('Chat con clave. Ya no se muestra en la web.'); handle0({ t: 'chatgone', cid: o.cid }); }
+      else toast(o.e === 'short' ? 'Usa al menos 4 caracteres.' : o.e === 'has' ? 'Ese chat ya tiene clave.' : 'No se pudo poner la clave.');
+    }else if(!o.ok) toast('El teléfono no pudo completar la acción.');
+    return;
+  }
   if(t === 'fwdres'){ toast(o.ok ? 'Reenviado' : o.e === 'lock' ? 'Los archivos con clave no se reenvian.' : 'No se pudo reenviar.'); return; }
   if(t === 'media' || t === 'mediaerr'){ const r = S.reqs[o.req]; if(r){ delete S.reqs[o.req]; r(o); } return; }
 }
@@ -768,8 +828,14 @@ function bubble(c, m){
       else body += '<div class="card" style="cursor:default;"><span class="ic">' + ic + '</span><span><div class="nm">' + esc(m.media.name) + '</div></span></div>';
       body += '<a class="dl" href="' + md.url + '" download="' + esc(m.media.name || 'archivo') + '">Descargar</a>';
     }else{
-      const st = md && md.err ? md.err : (md && md.loading || (!md && (k !== 'file' || isPdf(m)) && Number(m.media.size) <= (isPdf(m) ? PDF_AUTO : AUTO_MAX[k])) ? 'Cargando...' : (m.media.size ? szfmt(m.media.size) + ' · Toca para abrir' : 'Toca para abrir'));
-      body += '<div class="card" data-media="' + esc(m.id) + '"><span class="ic">' + ic + '</span><span><div class="nm">' + esc(m.media.name || 'Archivo') + '</div><div class="sz">' + esc(st) + '</div></span></div>';
+      const busy = !(md && md.err) && ((md && md.loading) || (!md && (k !== 'file' || isPdf(m)) && Number(m.media.size) <= (isPdf(m) ? PDF_AUTO : AUTO_MAX[k])));
+      if(busy){
+        const pg = S.prog[m.id];
+        body += '<div class="card" style="cursor:default;">' + ringHtml(pg ? pg.p : null, m.id) + '<span><div class="nm">' + esc(m.media.name || 'Archivo') + '</div><div class="sz" data-pgt="' + esc(m.id) + '">' + esc(pg ? pg.txt : 'Esperando al teléfono...') + '</div></span></div>';
+      }else{
+        const st = md && md.err ? md.err : (m.media.size ? szfmt(m.media.size) + ' · Toca para abrir' : 'Toca para abrir');
+        body += '<div class="card" data-media="' + esc(m.id) + '"><span class="ic">' + ic + '</span><span><div class="nm">' + esc(m.media.name || 'Archivo') + '</div><div class="sz">' + esc(st) + '</div></span></div>';
+      }
     }
   }else{
     const bigL = bigEmojiList(m.text);
@@ -790,6 +856,7 @@ function reactHtml(m){
 }
 function actsHtml(m){
   const t = m.type || 'text', b = [];
+  if(t !== 'media') return '';      /* [solo-media] los iconos pequenos solo van en fotos, videos, audios y archivos; el resto sale con clic derecho */
   const add = function(a, ttl, ic){ b.push('<button type="button" data-act="' + a + '" title="' + ttl + '" aria-label="' + ttl + '">' + ic + '</button>'); };
   add('sel', 'Seleccionar', MI.sel);
   add('reply', 'Responder', MI.reply);
@@ -814,6 +881,7 @@ function renderMsgs(scroll){
     if(dk !== last){ last = dk; h += '<div class="day">' + esc(dayLbl(m.ts || 0)) + '</div>'; }
     h += bubble(c, m);
   });
+  S.up.forEach(function(it){ if(it.cid === c.id) h += upBubble(it); });     /* [aro] archivos que se estan enviando */
   el.innerHTML = h;
   if(scroll === 'keep') el.scrollTop = el.scrollHeight - prevH;
   else if(scroll === 'force' || (scroll === true && atBottom)) el.scrollTop = el.scrollHeight;
@@ -823,11 +891,13 @@ window.__fcImg = function(){ const el = $('msgs'); if(el && el.__stick) el.scrol
 function openChat(id){
   const c = S.chats[id]; if(!c) return;
   ctxClose(); if(S.sel){ S.sel = null; selBar(); }
+  srchClose(true);
   if(replyTo && replyTo.cid !== id) clearReply();
   S.open = id; document.body.classList.add('conv');
   $('empty').classList.add('hidden'); $('empty').style.display = 'none';
   const cv = $('conv'); cv.classList.remove('hidden'); cv.style.display = 'flex';
   $('cAv').innerHTML = avHtml(c.name, c.photo); $('cNm').textContent = c.name; $('cSub').textContent = c.group ? 'Grupo' : (c.tag || '');
+  $('archBtn').title = c.archived ? 'Desarchivar' : 'Archivar'; $('archBtn').setAttribute('aria-label', $('archBtn').title);
   if(c.unread){ c.unread = 0; send({ t: 'read', cid: id }).catch(function(){}); }
   renderList(); renderMsgs('force'); $('txt').focus();
 }
@@ -852,7 +922,7 @@ function renderReply(){
 async function sendText(){
   const c = S.chats[S.open], ta = $('txt'), text = ta.value.replace(/\s+$/, '');
   if(!c || !text) return;
-  ta.value = ''; ta.style.height = 'auto';
+  ta.value = ''; ta.style.height = 'auto'; hasTextUpd();
   const rp = (replyTo && replyTo.cid === c.id) ? { id: replyTo.id, txt: replyTo.txt, who: replyTo.who } : null; clearReply();
   const tmp = 'tmp' + hex(4), m = { id: tmp, me: true, type: 'text', ts: Date.now(), st: 'sending', text: text };
   if(rp) m.rp = rp;
@@ -887,43 +957,75 @@ function autoMedia(){
     getMedia(m.id, c.id).then(function(){ autoBusy--; autoMedia(); }, function(){ autoBusy--; });
   }
 }
+/* ---------- aro de progreso ---------- */
+const RING_C = 100.53;
+function ringHtml(p, key){
+  const det = typeof p === 'number', off = det ? RING_C * (1 - Math.max(0, Math.min(1, p))) : RING_C * 0.72;
+  return '<span class="pring' + (det ? '' : ' spin') + '" data-pg="' + esc(key) + '"><svg viewBox="0 0 40 40"><circle class="rb" cx="20" cy="20" r="16"/><circle class="rf" cx="20" cy="20" r="16" style="stroke-dashoffset:' + off.toFixed(1) + '"/></svg>' + (det ? '<b>' + Math.round(p * 100) + '%</b>' : '') + '</span>';
+}
+function qk(key){ return String(key).replace(/["\\]/g, ''); }
+function progDom(key, p, txt){
+  const det = typeof p === 'number';
+  Array.prototype.forEach.call(document.querySelectorAll('[data-pg="' + qk(key) + '"]'), function(el){
+    el.classList.toggle('spin', !det);
+    const rf = el.querySelector('.rf'); if(rf) rf.style.strokeDashoffset = (det ? RING_C * (1 - Math.max(0, Math.min(1, p))) : RING_C * 0.72).toFixed(1);
+    let b = el.querySelector('b');
+    if(det){ if(!b){ b = document.createElement('b'); el.appendChild(b); } b.textContent = Math.round(p * 100) + '%'; } else if(b) b.remove();
+  });
+  if(txt != null) Array.prototype.forEach.call(document.querySelectorAll('[data-pgt="' + qk(key) + '"]'), function(el){ el.textContent = txt; });
+}
+function progSet(key, p, txt){ S.prog[key] = { p: p, txt: txt }; progDom(key, p, txt); }
+async function fetchBuf(url, onP){
+  const r = await fetch(url); if(!r.ok) throw new Error('descarga');
+  const total = Number(r.headers.get('content-length')) || 0;
+  if(!r.body || !r.body.getReader){ const b = await r.arrayBuffer(); onP(b.byteLength, total || b.byteLength); return b; }
+  const rd = r.body.getReader(), ch = []; let got = 0;
+  for(;;){ const x = await rd.read(); if(x.done) break; ch.push(x.value); got += x.value.length; onP(got, total); }
+  const out = new Uint8Array(got); let o = 0; ch.forEach(function(c){ out.set(c, o); o += c.length; });
+  return out.buffer;
+}
 async function getMedia(id, cid, pin){
   const c = S.chats[cid || S.open]; if(!c) return;
   const m = c.msgs.filter(function(x){ return x.id === id; })[0]; if(!m || !m.media) return;
   if(S.media[id] && (S.media[id].loading || S.media[id].url)) return;
-  S.media[id] = { loading: true }; if(S.open === c.id) renderMsgs(false);
-  const req = hex(6);
+  S.media[id] = { loading: true }; S.prog[id] = { p: null, txt: 'Esperando al teléfono...' }; if(S.open === c.id) renderMsgs(false);
+  const req = hex(6), size = Number(m.media.size) || 0;
+  const pct = function(done, tot){ if(tot > 0){ const f = Math.min(.99, done / tot); progSet(id, f, 'Descargando ' + Math.round(f * 100) + '%'); } else progSet(id, null, 'Descargando...'); };
   try{
     const o = await new Promise(function(res, rej){
       S.reqs[req] = res; setTimeout(function(){ if(S.reqs[req]){ delete S.reqs[req]; rej(new Error('tiempo')); } }, Number(m.media.size) > CHUNK ? 900000 : 90000);
       send({ t: 'media', cid: c.id, mid: id, req: req, pin: pin || undefined }).catch(rej);
     });
     if(o.t !== 'media') throw new Error(o.e === 'big' ? 'Archivo muy grande para ver aquí' : o.e === 'pin' ? 'Clave incorrecta' : o.e === 'lock' ? 'Archivo con clave' : 'El teléfono ya no tiene este archivo');
+    progSet(id, 0, 'Descargando 0%');
     if(o.parts && o.parts.length){   /* [web100] recibir trozos */
-      const pk = await SUB.importKey('raw', b64d(o.k), 'AES-GCM', false, ['decrypt']), piv = b64d(o.iv), out = [];
+      const pk = await SUB.importKey('raw', b64d(o.k), 'AES-GCM', false, ['decrypt']), piv = b64d(o.iv), out = [], tot = size + 16 * o.parts.length;
+      let base = 0;
       for(let j = 0; j < o.parts.length; j++){
-        const pr = await fetch(CFG.url + '/storage/v1/object/public/fc/' + o.parts[j]);
-        if(!pr.ok) throw new Error('descarga');
-        out.push(new Blob([await SUB.decrypt({ name: 'AES-GCM', iv: ivFor(piv, j) }, pk, await pr.arrayBuffer())]));
+        const buf = await fetchBuf(CFG.url + '/storage/v1/object/public/fc/' + o.parts[j], function(g){ pct(base + g, tot); });
+        base += buf.byteLength;
+        progSet(id, Math.min(.99, base / tot), 'Descifrando...');
+        out.push(new Blob([await SUB.decrypt({ name: 'AES-GCM', iv: ivFor(piv, j) }, pk, buf)]));
         fetch(CFG.url + '/storage/v1/object/fc/' + o.parts[j], { method: 'DELETE', headers: hdr() }).catch(function(){});
       }
       const pm = String(o.mime || '').indexOf('/') > 0 && String(o.mime).length < 80 ? o.mime : 'application/octet-stream';
       S.media[id] = { url: URL.createObjectURL(new Blob(out, { type: pm })) };
-      if(S.open === c.id) renderMsgs(false);
+      delete S.prog[id]; if(S.open === c.id) renderMsgs(false);
       return;
     }
-    const r = await fetch(CFG.url + '/storage/v1/object/public/fc/' + o.path);
-    if(!r.ok) throw new Error('descarga');
-    const ct = await r.arrayBuffer();
+    const ct = await fetchBuf(CFG.url + '/storage/v1/object/public/fc/' + o.path, function(g, t){ pct(g, t || size + 16); });
+    progSet(id, .99, 'Descifrando...');
     const key = await SUB.importKey('raw', b64d(o.k), 'AES-GCM', false, ['decrypt']);
     const pt = await SUB.decrypt({ name: 'AES-GCM', iv: b64d(o.iv) }, key, ct);
     fetch(CFG.url + '/storage/v1/object/fc/' + o.path, { method: 'DELETE', headers: hdr() }).catch(function(){});
     const mime = /^[a-z]+\/[a-z0-9.+-]{1,60}$/i.test(o.mime || '') ? o.mime : 'application/octet-stream';
     S.media[id] = { url: URL.createObjectURL(new Blob([pt], { type: mime })) };
   }catch(e){
+    delete S.prog[id];
     if(m.lk){ delete S.media[id]; toast(String(e && e.message || '').indexOf('tiempo') >= 0 ? 'El teléfono no respondió.' : (e && e.message) || 'Error'); if(S.open === c.id) renderMsgs(false); return; }
     S.media[id] = { err: String(e && e.message || '').indexOf('tiempo') >= 0 ? 'El teléfono no respondió. Toca para reintentar' : (e && e.message) || 'Error' };
   }
+  delete S.prog[id];
   if(S.open === c.id) renderMsgs(false);
 }
 /* [pdfthumb] logica: la web descarga los PDF de hasta 10 MB solos y dibuja la primera pagina con pdf.js (cdnjs) */
@@ -963,47 +1065,83 @@ async function pdfThumb(m, md){
 function pdfCard(m, md){
   const p = PDFS[m.id];
   if(!p) setTimeout(function(){ pdfThumb(m, md); }, 0);
-  const th = p && p.url ? '<img alt="" src="' + p.url + '">' : ICO.clip;
+  const th = p && p.url ? '<img alt="" src="' + p.url + '">' : (p && p.err ? ICO.clip : ringHtml(null, 'pdf' + m.id));
   const pg = p && p.pages ? (p.pages === 1 ? '1 página' : p.pages + ' páginas') + ' · ' : '';
   return '<div class="pdfc"><a class="pdfth" href="' + md.url + '" target="_blank" rel="noopener">' + th + '</a><div class="pdfin"><div class="nm">' + esc(m.media.name || 'PDF') + '</div><div class="sz">' + esc(pg + szfmt(m.media.size) + ' · PDF') + '</div></div></div>';
 }
-async function sendFile(f, cid){
-  const c = S.chats[cid || S.open]; if(!c || !f) return false;
+function upBubble(it){
+  return '<div class="b me up' + (it.err ? ' err' : '') + '" data-up="' + esc(it.id) + '"><div class="card" data-upx="' + esc(it.id) + '">' +
+    (it.err ? '<span class="ic">' + ICO.clip + '</span>' : ringHtml(it.p, it.id)) + '<span><div class="nm">' + esc(it.name) + '</div><div class="sz" data-pgt="' + esc(it.id) + '">' + esc(it.txt) + '</div></span></div>' +
+    '<div class="meta"><span>' + tfmt(it.t0) + '</span></div></div>';
+}
+function upSet(it, p, txt){ it.p = p; it.txt = txt; progDom(it.id, p, txt); }
+function upFail(it, txt, quiet){
+  it.err = true; it.txt = txt; clearTimeout(it.tm);
+  const c = S.chats[it.cid]; if(c && S.open === c.id) renderMsgs(false);
+  if(!quiet) toast(it.name + ': ' + txt);
+}
+function upRemove(it){ clearTimeout(it.tm); S.up = S.up.filter(function(x){ return x !== it; }); const c = S.chats[it.cid]; if(c && S.open === c.id) renderMsgs(false); }
+/* cuando el telefono confirma el archivo (llega como mensaje nuevo con el mismo tamano) se quita la burbuja de envio */
+function upCheck(c){
+  if(!S.up.length) return;
+  S.up.slice().forEach(function(it){
+    if(!it.sent || it.cid !== c.id) return;
+    const hit = c.msgs.filter(function(m){ return m.me && m.type === 'media' && m.media && Number(m.media.size) === it.size && !it.known[m.id] && !S.upUsed[m.id]; })[0];
+    if(hit){ S.upUsed[hit.id] = 1; clearTimeout(it.tm); S.up = S.up.filter(function(x){ return x !== it; }); }
+  });
+}
+function putChunk(path, ct, onP){
+  return new Promise(function(res, rej){
+    const x = new XMLHttpRequest(); x.open('POST', CFG.url + '/storage/v1/object/fc/' + path);
+    const h = hdr({ 'Content-Type': 'application/octet-stream', 'x-upsert': 'false' }); for(const k in h) x.setRequestHeader(k, h[k]);
+    x.upload.onprogress = function(e){ if(e.lengthComputable) onP(e.loaded / e.total); };
+    x.onload = function(){ if(x.status >= 200 && x.status < 300) res(); else rej(new Error('subida ' + x.status)); };
+    x.onerror = function(){ rej(new Error('red')); }; x.ontimeout = x.onerror; x.onabort = x.onerror;
+    x.send(ct);
+  });
+}
+async function sendFile(f, cid, it){
+  const c = S.chats[cid || S.open];
+  if(!it){ it = { id: 'u' + hex(5), cid: cid || S.open, name: f.name, size: f.size, p: 0, txt: 'Preparando...', t0: Date.now(), sent: false, known: {} }; S.up.push(it); renderMsgs('force'); }
+  if(!c || !f){ upFail(it, 'el chat ya no está disponible.'); return false; }
   /* [web100] enviar: hasta 100 MB, en trozos de 24 MB cifrados con la misma llave (IV distinto por trozo) */
-  if(f.size > MAXF){ toast(f.name + ' pesa más de 100 MB.'); return false; }
-  const n = Math.max(1, Math.ceil(f.size / CHUNK)), paths = [];
-  toast('Enviando ' + f.name + (n > 1 ? ' (0/' + n + ')' : '') + '...');
+  if(!f.size){ upFail(it, 'el archivo está vacío. Toca para quitar'); return false; }
+  if(f.size > MAXF){ upFail(it, 'pesa más de 100 MB. Toca para quitar'); return false; }
+  const n = Math.max(1, Math.ceil(f.size / CHUNK)), paths = []; let base = 0;
   try{
+    upSet(it, 0, 'Preparando...');
     const raw = rnd(32), iv = rnd(12), key = await SUB.importKey('raw', raw, 'AES-GCM', false, ['encrypt']);
     for(let j = 0; j < n; j++){
-      const ct = new Uint8Array(await SUB.encrypt({ name: 'AES-GCM', iv: ivFor(iv, j) }, key, await f.slice(j * CHUNK, (j + 1) * CHUNK).arrayBuffer()));
+      const part = f.slice(j * CHUNK, (j + 1) * CHUNK), len = part.size, tag = n > 1 ? ' ' + (j + 1) + '/' + n : '';
+      upSet(it, Math.min(.99, base / f.size), 'Cifrando' + tag + '...');
+      const ct = new Uint8Array(await SUB.encrypt({ name: 'AES-GCM', iv: ivFor(iv, j) }, key, await part.arrayBuffer()));
       const path = 'lk/' + hex(12);
-      const r = await fetch(CFG.url + '/storage/v1/object/fc/' + path, { method: 'POST', headers: hdr({ 'Content-Type': 'application/octet-stream', 'x-upsert': 'false' }), body: ct });
-      if(!r.ok) throw new Error('subida ' + r.status);
-      paths.push(path);
-      if(n > 1) toast('Enviando ' + f.name + ' (' + (j + 1) + '/' + n + ')...');
+      await putChunk(path, ct, function(fr){ const p = Math.min(.99, (base + len * fr) / f.size); upSet(it, p, 'Subiendo' + tag + ' ' + Math.round(p * 100) + '%'); });
+      paths.push(path); base += len;
     }
     const o = { t: 'file', cid: c.id, path: paths[0], k: b64e(raw), iv: b64e(iv), name: f.name, mime: f.type || 'application/octet-stream', size: f.size };
     if(n > 1){ o.parts = paths; o.cs = CHUNK; }
+    upSet(it, 1, 'Entregando al teléfono...');
+    it.known = {}; c.msgs.forEach(function(m){ it.known[m.id] = 1; });
     await send(o);
-    toast('Enviado al teléfono. Aparecerá en unos segundos.');
+    it.sent = true; upSet(it, null, 'Esperando al teléfono...');
+    it.tm = setTimeout(function(){ if(S.up.indexOf(it) >= 0) upFail(it, 'el teléfono no lo confirmó. Revisa que esté abierto. Toca para quitar', true); }, n > 1 ? 900000 : 180000);
+    upCheck(c);
     return true;
   }catch(e){
     paths.forEach(function(p){ fetch(CFG.url + '/storage/v1/object/fc/' + p, { method: 'DELETE', headers: hdr() }).catch(function(){}); });
-    toast('No se pudo enviar el archivo.');
+    upFail(it, 'no se pudo enviar. Toca para quitar');
     return false;
   }
 }
-/* varios archivos: se envian de a uno, en orden, al chat donde se eligieron */
+/* varios archivos: todos aparecen de inmediato en cola con su aro y se envian de a uno, en orden, al chat donde se eligieron */
 async function sendFiles(list){
   let fl = Array.prototype.slice.call(list || []); if(!fl.length) return;
   if(fl.length > 30){ toast('Máximo 30 archivos a la vez.'); fl = fl.slice(0, 30); }
-  const cid = S.open; let ok = 0;
-  for(let i = 0; i < fl.length; i++){
-    if(fl.length > 1) toast('Enviando archivo ' + (i + 1) + ' de ' + fl.length + '...');
-    if(await sendFile(fl[i], cid)) ok++;
-  }
-  if(fl.length > 1) toast(ok === fl.length ? fl.length + ' archivos enviados al teléfono.' : ok + ' de ' + fl.length + ' archivos enviados.');
+  const cid = S.open; if(!S.chats[cid]) return;
+  const items = fl.map(function(f){ const it = { id: 'u' + hex(5), cid: cid, name: f.name, size: f.size, p: 0, txt: 'En cola', t0: Date.now(), sent: false, known: {} }; S.up.push(it); return it; });
+  renderMsgs('force');
+  for(let i = 0; i < fl.length; i++) await sendFile(fl[i], cid, items[i]);
 }
 /* IV de cada trozo: el IV base con el contador del trozo mezclado al final (igual que la app; el trozo 0 queda igual) */
 function ivFor(iv, i){ const v = new Uint8Array(iv), dv = new DataView(v.buffer); dv.setUint32(8, (dv.getUint32(8) ^ i) >>> 0); return v; }
@@ -1341,12 +1479,12 @@ function selToggle(el){
   const bub = function(t){ return t && t.closest ? t.closest('.b') : null; };
   const show = function(b, x, y){ shownAt = Date.now(); if(S.sel){ selToggle(b); return; } ctxOpen(msgById(b.getAttribute('data-mid')), x, y); };
   box.addEventListener('contextmenu', function(e){            // clic derecho (y mantener en pantallas tactiles de Android)
-    const b = bub(e.target); if(!b) return;
+    const b = bub(e.target); if(!b || !b.getAttribute('data-mid')) return;
     e.preventDefault(); if(Date.now() - shownAt < 700) return; show(b, e.clientX, e.clientY);
   });
   box.addEventListener('pointerdown', function(e){            // mantener presionado (raton, dedo o lapiz)
     if(e.pointerType === 'mouse' && e.button !== 0) return;
-    const b = bub(e.target); if(!b || e.target.closest('video,audio,[data-act]')) return;
+    const b = bub(e.target); if(!b || !b.getAttribute('data-mid') || e.target.closest('video,audio,[data-act]')) return;
     sx = e.clientX; sy = e.clientY; clearTimeout(timer);
     timer = setTimeout(function(){ fired = Date.now(); show(b, sx, sy); }, 450);
   });
@@ -1377,6 +1515,147 @@ function selToggle(el){
   window.addEventListener('resize', ctxClose); box.addEventListener('scroll', ctxClose);
 })();
 
+/* ---------- acciones del chat (arriba a la derecha): Archivar, Eliminar / Vaciar, Poner clave ---------- */
+function leaveConv(){
+  S.open = null; S.sel = null; try{ selBar(); }catch(e){} try{ ctxClose(); }catch(e){} try{ srchClose(true); }catch(e){}
+  document.body.classList.remove('conv');
+  $('conv').classList.add('hidden'); $('conv').style.display = 'none';
+  $('empty').classList.remove('hidden'); $('empty').style.display = '';
+  renderList();
+}
+async function archToggle(){
+  const c = S.chats[S.open]; if(!c) return; const v = !c.archived;
+  try{ await send({ t: 'cact', act: 'arch', cid: c.id, v: v }); }catch(e){ toast('No se pudo enviar al teléfono.'); return; }
+  c.archived = v; toast(v ? 'Chat archivado' : 'Chat desarchivado'); leaveConv();
+}
+function delChatMenu(){
+  const c = S.chats[S.open]; if(!c) return;
+  const box = document.createElement('div');
+  box.appendChild(txtNode('Se borra también en el teléfono.'));
+  [['Vaciar chat', 'Borra todos los mensajes y archivos; el contacto se queda.', 'clear'], ['Eliminar chat', 'Borra el contacto, los mensajes y los archivos.', 'delchat']].forEach(function(o){
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'opt';
+    b.innerHTML = MI.del + '<span>' + o[0] + '<br><small style="color:var(--muted)">' + o[1] + '</small></span>';
+    b.addEventListener('click', function(){ mdlClose(); delChatConfirm(c, o[2]); });
+    box.appendChild(b);
+  });
+  mdlOpen('Eliminar', box, [{ l: 'Cancelar' }]);
+}
+function delChatConfirm(c, act){
+  const all = act === 'delchat';
+  mdlOpen(all ? 'Eliminar chat' : 'Vaciar chat', txtNode(all ? '¿Eliminar este chat con todos sus mensajes y archivos? También se borra del teléfono.' : '¿Vaciar este chat? Se borran todos los mensajes y archivos de esta conversación también en el teléfono.'), [
+    { l: 'Cancelar' },
+    { l: all ? 'Sí, eliminar' : 'Sí, vaciar', k: 'dng', f: async function(){
+      try{ await send({ t: 'cact', act: act, cid: c.id }); }catch(e){ toast('No se pudo enviar al teléfono.'); return; }
+      if(all){ toast('Chat eliminado'); handle0({ t: 'chatgone', cid: c.id }); } else toast('Vaciando el chat...');
+    } }
+  ]);
+}
+function lockChat(){
+  const c = S.chats[S.open]; if(!c) return;
+  const box = document.createElement('div');
+  box.appendChild(txtNode('Elige una clave de 4 o más caracteres. Los chats con clave solo se abren en el teléfono: este chat dejará de verse en la web.'));
+  const i1 = pinInput('Clave'), i2 = pinInput('Repite la clave'); box.appendChild(i1); box.appendChild(i2);
+  mdlOpen('Poner clave al chat', box, [{ l: 'Cancelar' }, { l: 'Poner clave', k: 'pri', f: function(){
+    if(i1.value.length < 4){ toast('Usa al menos 4 caracteres.'); return false; }
+    if(i1.value !== i2.value){ toast('Las claves no coinciden.'); return false; }
+    send({ t: 'cact', act: 'lock', cid: c.id, pin: i1.value }).then(function(){ toast('Poniendo clave...'); }).catch(function(){ toast('No se pudo enviar al teléfono.'); });
+  } }]);
+}
+$('archBtn').addEventListener('click', archToggle);
+$('delBtn').addEventListener('click', delChatMenu);
+$('lockBtn').addEventListener('click', lockChat);
+
+/* ---------- buscar en el chat (igual que la app: lupa junto al emoji; panel con filtros y resultados) ---------- */
+let srchIsOpen = false, srchKind = 'all', srchSaved = 0;
+const SRCH_TABS = [['all', 'Todo'], ['image', 'Fotos'], ['video', 'Videos'], ['audio', 'Audios'], ['file', 'Archivos']];
+const SRCH_IC = {
+  text: '<svg viewBox="0 0 24 24"><path d="M5 6.5h14M5 11.5h14M5 16.5h9"/></svg>',
+  image: '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M5 17l5-4.5 3.5 3 2.5-2L19 17"/></svg>',
+  video: ICO.play, audio: ICO.mic, file: ICO.clip, lock: MI.lock
+};
+function srchNorm(t){ t = String(t == null ? '' : t).toLowerCase(); try{ return t.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }catch(e){ return t; } }
+function srchKindOf(m){ if(m.type === 'media' && m.media){ const k = mediaKind(m); return (k === 'image' || k === 'video' || k === 'audio') ? k : 'file'; } return 'text'; }
+function srchTabsRender(){ $('srchTabs').innerHTML = SRCH_TABS.map(function(t){ return '<button type="button" data-k="' + t[0] + '" class="' + (t[0] === srchKind ? 'on' : '') + '">' + t[1] + '</button>'; }).join(''); }
+function srchSnippet(text, q){
+  const t = String(text || '').replace(/\s+/g, ' ').trim(), cut = function(x){ return esc(x.length > 90 ? x.slice(0, 90) + '\u2026' : x); };
+  if(!q) return cut(t);
+  const n = srchNorm(t), i = n.length === t.length ? n.indexOf(q) : -1;
+  if(i < 0) return cut(t);
+  const a = Math.max(0, i - 28), b = Math.min(t.length, i + q.length + 56);
+  return (a > 0 ? '\u2026' : '') + esc(t.slice(a, i)) + '<mark>' + esc(t.slice(i, i + q.length)) + '</mark>' + esc(t.slice(i + q.length, b)) + (b < t.length ? '\u2026' : '');
+}
+function srchRun(){
+  const c = S.chats[S.open], list = $('srchList'); if(!c) return;
+  const q = srchNorm($('srchIn').value.trim()), kind = srchKind;
+  if(!q && kind === 'all'){ list.innerHTML = '<div class="srch-empty">Escribe para buscar mensajes, fotos, videos, audios o archivos</div>'; return; }
+  const out = [];
+  for(let i = c.msgs.length - 1; i >= 0 && out.length < 200; i--){
+    const m = c.msgs[i]; if(!m || m.type === 'sys') continue;
+    const k = srchKindOf(m); if(kind !== 'all' && kind !== k) continue;
+    const md = S.media[m.id], locked = m.type === 'media' && m.lk && !(md && md.url);
+    let hay = '';
+    if(m.type === 'media' && m.media) hay = locked ? '' : (m.media.name || '');
+    else if(m.type === 'contact' && m.contact) hay = m.contact.name || '';
+    else if(m.type === 'loc') hay = 'ubicacion';
+    else hay = m.text || '';
+    if(q && srchNorm(hay).indexOf(q) < 0) continue;
+    out.push({ m: m, k: k, locked: locked, md: md });
+  }
+  let h = '';
+  if(!out.length) h = '<div class="srch-empty">Sin resultados</div>';
+  out.forEach(function(r){
+    const m = r.m; let who = m.me ? 'Tú' : (c.group ? (m.who || '') : '');
+    let t1;
+    if(m.type === 'media' && m.media) t1 = r.locked ? 'Archivo con clave' : srchSnippet(m.media.name || 'Archivo', q);
+    else if(m.type === 'contact') t1 = srchSnippet((m.contact && m.contact.name) || 'Contacto', q);
+    else if(m.type === 'loc') t1 = 'Ubicación';
+    else t1 = srchSnippet(m.text, q);
+    const th = (r.k === 'image' && !r.locked && r.md && r.md.url) ? '<img alt="" src="' + r.md.url + '">' : (SRCH_IC[r.locked ? 'lock' : r.k] || SRCH_IC.text);
+    h += '<div class="srow" data-sid="' + esc(m.id) + '"><div class="sth">' + th + '</div><div class="stx"><div class="st1">' + t1 + '</div><div class="st2">' + esc((who ? who + ' \u00b7 ' : '') + dayLbl(m.ts || 0) + ' \u00b7 ' + tfmt(m.ts)) + '</div></div></div>';
+  });
+  if(c.more !== false && c.msgs.length) h += '<div style="text-align:center;padding:8px"><button class="more" id="srchOlder" type="button">Buscar también en mensajes anteriores</button></div>';
+  list.innerHTML = h;
+}
+function srchOpenFn(){
+  const c = S.chats[S.open]; if(!c) return;
+  if(srchIsOpen){ srchClose(); return; }
+  emoClose();
+  srchSaved = $('msgs').scrollTop; srchIsOpen = true; srchKind = 'all';
+  $('msgs').style.display = 'none'; $('srch').classList.remove('hidden');
+  $('composer').classList.add('srch'); $('srchBtn').classList.add('on');
+  $('srchIn').value = ''; srchTabsRender(); srchRun();
+  setTimeout(function(){ try{ $('srchIn').focus(); }catch(e){} }, 60);
+}
+function srchClose(jump){
+  if(!srchIsOpen) return;
+  srchIsOpen = false;
+  $('srch').classList.add('hidden'); $('composer').classList.remove('srch'); $('srchBtn').classList.remove('on');
+  try{ $('srchIn').blur(); $('srchIn').value = ''; }catch(e){}
+  const box = $('msgs'); box.style.display = '';
+  if(jump !== true) box.scrollTop = srchSaved;
+}
+function srchJump(id){
+  srchClose(true);
+  setTimeout(function(){
+    const el = document.querySelector('#msgs .b[data-mid="' + qk(id) + '"]'); if(!el) return;
+    try{ el.scrollIntoView({ block: 'center' }); }catch(e){}
+    el.classList.remove('hit'); void el.offsetWidth; el.classList.add('hit');
+    setTimeout(function(){ el.classList.remove('hit'); }, 2200);
+  }, 60);
+}
+$('srchBtn').addEventListener('click', srchOpenFn);
+$('srchX').addEventListener('click', function(){ srchClose(); });
+$('srchIn').addEventListener('input', srchRun);
+$('srchIn').addEventListener('keydown', function(e){ if(e.key === 'Enter') this.blur(); });
+$('srchTabs').addEventListener('click', function(e){ const b = e.target.closest('button'); if(b){ srchKind = b.getAttribute('data-k'); srchTabsRender(); srchRun(); } });
+$('srchList').addEventListener('click', function(e){
+  if(e.target.id === 'srchOlder'){ const c = S.chats[S.open]; if(c && c.msgs.length){ e.target.textContent = 'Cargando...'; send({ t: 'older', cid: c.id, before: c.msgs[0].ts || 0 }).catch(function(){}); } return; }
+  const r = e.target.closest('.srow'); if(r) srchJump(r.getAttribute('data-sid'));
+});
+document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && srchIsOpen) srchClose(); });
+function hasTextUpd(){ $('composer').classList.toggle('has-text', !!$('txt').value.trim()); }
+function emoClose(){ $('emoPanel').classList.remove('on'); $('emoBtn').style.opacity = ''; }
+
 /* ---------- eventos ---------- */
 $('list').addEventListener('click', function(e){
   if(e.target.id === 'archT'){ S.showArch = !S.showArch; renderList(); return; }
@@ -1387,6 +1666,7 @@ $('msgs').addEventListener('click', function(e){
   if(e.target.id === 'olderBtn'){
     const c = S.chats[S.open]; if(c && c.msgs.length) send({ t: 'older', cid: c.id, before: c.msgs[0].ts || 0 }).catch(function(){}); return;
   }
+  const ux = e.target.closest('[data-upx]'); if(ux){ const it = S.up.filter(function(x){ return x.id === ux.getAttribute('data-upx'); })[0]; if(it && it.err) upRemove(it); return; }
   const ul = e.target.closest('[data-unlock]'); if(ul){ unlockOpen(ul.getAttribute('data-unlock')); return; }
   const mc = e.target.closest('[data-media]'); if(mc){ delete S.media[mc.getAttribute('data-media')]; getMedia(mc.getAttribute('data-media')); }
 });
@@ -1398,7 +1678,7 @@ $('copyCode').addEventListener('click', function(e){
 });
 $('sendBtn').addEventListener('click', sendText);
 $('txt').addEventListener('keydown', function(e){ if(e.key === 'Enter' && !e.shiftKey){ e.preventDefault(); sendText(); } });
-$('txt').addEventListener('input', function(){ this.style.height = 'auto'; this.style.height = Math.min(140, this.scrollHeight) + 'px'; });
+$('txt').addEventListener('input', function(){ this.style.height = 'auto'; this.style.height = Math.min(140, this.scrollHeight) + 'px'; hasTextUpd(); });
 /* ---------- selector de emojis junto a la barra de escribir (como en la app) ---------- */
   const WEB_EMO = [
     ['\uD83D\uDD52', null],
@@ -1462,12 +1742,13 @@ async function camOpen(){
       if(!v.videoWidth){ toast('La cámara aún no está lista.'); return false; }
       const cv = document.createElement('canvas'); cv.width = v.videoWidth; cv.height = v.videoHeight;
       cv.getContext('2d').drawImage(v, 0, 0);
-      cv.toBlob(function(b){ if(b) sendFile(new File([b], 'foto-' + Date.now() + '.jpg', { type: 'image/jpeg' })); }, 'image/jpeg', 0.92);
+      cv.toBlob(function(b){ if(b) sendFiles([new File([b], 'foto-' + Date.now() + '.jpg', { type: 'image/jpeg' })]); }, 'image/jpeg', 0.92);
     } }
   ]);
   camStream = st;     // se asigna después de mdlOpen (que llama a mdlClose y apagaría la cámara)
 }
-$('attBtn').addEventListener('click', attMenu);
+$('attBtn').addEventListener('click', function(){ $('file').click(); });
+$('camBtn').addEventListener('click', camOpen);
 $('file').addEventListener('change', function(){ const fl = Array.prototype.slice.call(this.files || []); this.value = ''; sendFiles(fl); });
 $('backBtn').addEventListener('click', function(){ document.body.classList.remove('conv'); });
 $('outBtn').addEventListener('click', function(){ if(confirm('¿Cerrar la sesión en este computador?')) endSession(false); });
