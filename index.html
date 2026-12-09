@@ -1506,15 +1506,25 @@ function fwdMsgs(ids){
   });
   mdlOpen('Reenviar a...', box, [{ l: 'Cancelar' }]);
 }
-function delMsgs(ids){
+function delMsgs(ids){   /* [borrar-todos] */
   const c = S.chats[S.open]; if(!c || !ids.length) return;
-  mdlOpen('Eliminar', txtNode(ids.length === 1 ? '¿Eliminar este mensaje? También se borra del teléfono.' : '¿Eliminar ' + ids.length + ' mensajes? También se borran del teléfono.'), [
-    { l: 'Cancelar' },
-    { l: 'Sí, eliminar', k: 'dng', f: async function(){
-      try{ await send({ t: 'del', cid: c.id, mids: ids }); }catch(e){ toast('No se pudo eliminar.'); return; }
-      dropMsgs(c, ids); toast('Mensaje eliminado');
-    } }
-  ]);
+  const n = ids.length;
+  const canAll = ids.every(function(id){ const m = c.msgs.find(function(x){ return x.id === id; }); return m && m.me && m.type !== 'sys'; });
+  const box = document.createElement('div');
+  box.appendChild(txtNode(n === 1 ? '¿Eliminar este mensaje?' : '¿Eliminar ' + n + ' mensajes?'));
+  const opts = [['Eliminar para mí', 'Se borra aquí y en tu teléfono; los demás lo siguen viendo.', false]];
+  if(canAll) opts.push(['Eliminar para todos', 'Se borra también en el chat de ' + (c.group ? 'los demás' : (c.name || 'tu contacto')) + '.', true]);
+  opts.forEach(function(o){
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'opt';
+    b.innerHTML = MI.del + '<span>' + o[0] + '<br><small style="color:var(--muted)">' + o[1] + '</small></span>';
+    b.addEventListener('click', function(){ mdlClose(); delRun(c, ids, o[2]); });
+    box.appendChild(b);
+  });
+  mdlOpen('Eliminar', box, [{ l: 'Cancelar' }]);
+}
+async function delRun(c, ids, all){
+  try{ await send({ t: 'del', cid: c.id, mids: ids, all: all ? 1 : 0 }); }catch(e){ toast('No se pudo eliminar.'); return; }
+  dropMsgs(c, ids); toast(all ? 'Eliminado para todos' : 'Mensaje eliminado');
 }
 function dropMsgs(c, ids){
   const g = {}; ids.forEach(function(id){ g[id] = 1; });
