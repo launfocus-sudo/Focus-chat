@@ -261,6 +261,79 @@
   .st1 mark{ background:none; color:var(--accent); font-weight:600; }
   .b.hit{ animation:bHit 2s ease-out 1; }
   @keyframes bHit{ 0%,65%{ outline:1.5px solid var(--accent); outline-offset:3px; } 100%{ outline:1.5px solid transparent; outline-offset:3px; } }
+
+  /* ===== [solo-iconos] botones sin cuerpo: solo el icono (excepto Enviar) ===== */
+  .iconbtn{ background:transparent; box-shadow:none; opacity:.82; transition:opacity .15s, transform .15s; }
+  .iconbtn:hover{ opacity:1; }
+  .iconbtn:active{ box-shadow:none; transform:scale(.9); }
+  #sendBtn{ background:var(--card); box-shadow:3px 3px 8px var(--sh-d), -3px -3px 8px var(--sh-l); opacity:1; }
+  #sendBtn:active{ box-shadow:inset 2px 2px 6px var(--sh-d), inset -2px -2px 6px var(--sh-l); transform:none; }
+  .more{ background:transparent; box-shadow:none; width:38px; height:34px; padding:0; display:inline-flex; align-items:center; justify-content:center; opacity:.75; }
+  .more:hover{ opacity:1; }
+  .more svg{ width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  #selbar button{ width:36px; height:34px; padding:0; display:inline-flex; align-items:center; justify-content:center; color:var(--text); opacity:.85; }
+  #selbar button:hover{ opacity:1; }
+  #selbar svg{ width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  #selbar button.dng{ color:#b4483a; }
+  #selbar{ left:calc(50% + min(180px,21vw)); top:18px; }
+  @media (max-width:760px){ #selbar{ left:50%; } }
+  #mdl .btns{ gap:6px; }
+  #mdl .btns button{ width:42px; height:38px; padding:0; background:transparent; box-shadow:none; display:inline-flex; align-items:center; justify-content:center; opacity:.85; }
+  #mdl .btns button:hover{ opacity:1; background:rgba(127,127,127,.12); }
+  #mdl .btns button svg{ width:21px; height:21px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
+  #srchTabs{ gap:2px; }
+  #srchTabs button{ width:44px; height:38px; padding:0; display:inline-flex; align-items:center; justify-content:center; }
+  #srchTabs button svg{ width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
+  #vw button{ background:transparent; }
+  #vw button:hover{ background:rgba(255,255,255,.14); }
+
+  /* ===== [fotos-grandes] foto de perfil (arriba) y foto del contacto dentro del chat, mas grandes ===== */
+  #meAv{ width:76px; height:88px; padding:5px 4px 0; font-size:26px; }
+  #meAv img, #meAv .av-i{ width:68px; height:68px; }
+  #meAv > svg{ margin-top:18px; }
+  #cAv{ width:66px; height:76px; padding:5px 4px 0; font-size:22px; }
+  #cAv img, #cAv .av-i{ width:58px; height:58px; }
+  #cAv > svg{ margin-top:16px; }
+  .side-head{ padding:14px 14px 10px; }
+  @media (max-width:760px){ #meAv{ width:64px; height:74px; } #meAv img,#meAv .av-i{ width:56px; height:56px; } #cAv{ width:56px; height:65px; } #cAv img,#cAv .av-i{ width:48px; height:48px; } }
+
+  /* ===== [scroll-focus] barra de desplazamiento fina, con el color del tema, solo visible mientras se hace scroll ===== */
+  *::-webkit-scrollbar{ width:8px; height:8px; background:transparent; }
+  *::-webkit-scrollbar-track{ background:transparent; }
+  *::-webkit-scrollbar-corner{ background:transparent; }
+  *::-webkit-scrollbar-thumb{ background-color:transparent; border-radius:8px; border:2px solid transparent; background-clip:padding-box; transition:background-color .35s ease; }
+  .sb-on::-webkit-scrollbar-thumb{ background-color:var(--accent); background-image:linear-gradient(90deg, rgba(255,255,255,.22), rgba(0,0,0,.12)); box-shadow:inset 1px 1px 2px var(--sh-l), inset -1px -1px 2px var(--sh-d); transition-duration:.08s; }
+  .sb-on::-webkit-scrollbar-thumb:hover{ background-color:var(--accent); }
+  @supports not selector(::-webkit-scrollbar){
+    *{ scrollbar-width:thin; scrollbar-color:transparent transparent; transition:scrollbar-color .35s ease; }
+    .sb-on{ scrollbar-color:var(--accent) transparent; }
+  }
+
+  /* ===== [royal-web] tema ROYAL: barra de escribir con sombra y brillo interno AZUL; panel de chats VERDE con buscador CAFE ===== */
+  html[data-theme="royal"] .pill{ background:#101922; box-shadow:inset 3px 3px 8px #070C11, inset -3px -3px 8px #243545, inset 0 0 14px rgba(70,120,170,.28); }
+  html[data-theme="royal"] .pill textarea{ color:#C7A870; caret-color:#C7A870; }
+  html[data-theme="royal"] .pill textarea::placeholder{ color:#C7A870; opacity:.6; }
+  html[data-theme="royal"] .pill .pbtn{ color:#C7A870; }
+  html[data-theme="royal"] .side{
+    --bg:#0E231A; --card:#12301F; --text:#C7A870; --nm:#C7A870; --tm:#C7A870; --pv:color-mix(in srgb, #C7A870 72%, #0E231A 28%); --muted:color-mix(in srgb, #C7A870 72%, #0E231A 28%);
+    --accent:#C7A870; --ic:#C7A870; --sh-d:#030A06; --sh-l:#1F4A38; --line:#1F4A38; --fr:#C7A870;
+    background:#0E231A; color:#C7A870; }
+  html[data-theme="royal"] .side .search input{ background:#23140D; color:#C7A870; caret-color:#C7A870; box-shadow:inset 3px 3px 7px #120A06, inset -3px -3px 7px #3B2417; }
+  html[data-theme="royal"] .side .search input::placeholder{ color:#C7A870; opacity:.6; }
+  html[data-theme="royal"] .side .row.sel{ background:#12301F; box-shadow:inset 2px 2px 6px #030A06, inset -2px -2px 6px #1F4A38; }
+  html[data-theme="royal"] .side .badge{ background:#C7A870; color:#0E231A; }
+
+  /* ===== [sin-textos] menus y opciones: solo iconos, sin texto ===== */
+  #ctx{ min-width:0; display:flex; flex-wrap:wrap; justify-content:center; gap:2px; max-width:236px; padding:6px; }
+  #ctx > div{ flex:1 1 100%; }
+  #ctx button{ width:44px; height:42px; padding:0; justify-content:center; gap:0; }
+  #ctx button svg{ width:20px; height:20px; }
+  #ctx button span{ display:none; }
+  #mdl .opt{ display:inline-flex; width:52px; height:46px; padding:0; justify-content:center; gap:0; }
+  #mdl .opt svg{ width:23px; height:23px; }
+  #mdl .opt span{ display:none; }
+  #mdl .opt.on{ box-shadow:inset 2px 2px 5px var(--sh-d), inset -2px -2px 5px var(--sh-l); }
+  #mdl .optrow{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:6px; }
 </style>
 </head>
 <body>
@@ -523,6 +596,8 @@ function applyTheme(t){
   const hx = function(x){ return /^#[0-9a-f]{6}$/i.test(x || ''); };
   const r = document.documentElement.style, dark = !!t.dark;
   let text = hx(t.text) ? t.text : (dark ? '#ece6d8' : '#3a332a');   // el color de texto es EXACTAMENTE el de la app (antes la web lo oscurecia)
+  /* [royal-web] el telefono manda el id del tema (coral = Royal); en apps viejas se deduce por el azul de la barra de escribir */
+  try{ const royal = t.id === 'coral' || String(t.ib || '').toLowerCase() === '#101922'; if(royal) document.documentElement.setAttribute('data-theme', 'royal'); else document.documentElement.removeAttribute('data-theme'); }catch(e){}
   r.setProperty('--bg', t.bg); r.setProperty('--accent', t.accent); r.setProperty('--text', text);
   r.setProperty('--muted', mix(t.bg, text, dark ? 0.55 : 0.75));
   // Igual que la app: burbujas, botones y tarjetas del MISMO color del fondo; solo las sombras las separan.
@@ -786,6 +861,12 @@ function handle0(o){
   }
   if(t === 'lockres'){ lockRes(o); return; }
   if(t === 'cactres'){
+    cactDone();
+    if(o.act === 'clear'){
+      if(o.ok){ const cc = S.chats[o.cid]; if(cc){ const keep = new Set(o.keep || []); const gone = cc.msgs.filter(function(m){ return !keep.has(m.id) && !/^tmp/.test(m.id); }).map(function(m){ return m.id; }); dropMsgs(cc, gone); } toast(o.kept ? 'Chat vaciado. Se conservaron ' + o.kept + ' fijados.' : 'Chat vaciado'); }
+      else toast(o.e === 'empty' ? 'El chat ya está vacío.' : o.e === 'pinned' ? 'Todos los mensajes están fijados: no hay nada que vaciar.' : 'No se pudo vaciar el chat.');
+      return;
+    }
     if(o.act === 'lock'){
       if(o.ok){ toast('Chat con clave. Ya no se muestra en la web.'); handle0({ t: 'chatgone', cid: o.cid }); }
       else toast(o.e === 'short' ? 'Usa al menos 4 caracteres.' : o.e === 'has' ? 'Ese chat ya tiene clave.' : 'No se pudo poner la clave.');
@@ -1071,7 +1152,7 @@ function renderMsgs(scroll){
   const el = $('msgs'), prevH = el.scrollHeight, atBottom = el.scrollHeight - el.scrollTop - el.clientHeight < 80;
   el.__stick = scroll === 'force' || (scroll === true && atBottom) || (scroll === false && atBottom);
   let h = '', last = '';
-  if(c.msgs.length && c.more !== false) h += '<button class="more" id="olderBtn">Cargar mensajes anteriores</button>';
+  if(c.msgs.length && c.more !== false) h += '<button class="more" id="olderBtn" type="button" title="Cargar mensajes anteriores" aria-label="Cargar mensajes anteriores">' + ICO_UP + '</button>';
   albRuns(c).forEach(function(g){
     const m = g[0], dk = dayKey(m.ts || 0);
     if(dk !== last){ last = dk; h += '<div class="day">' + esc(dayLbl(m.ts || 0)) + '</div>'; }
@@ -1354,6 +1435,8 @@ async function endSession(fromPhone){
 
 /* ---------- menu del mensaje: clic derecho o mantener presionado ---------- */
 S.sel = null;
+const ICO_X = '<svg viewBox="0 0 24 24"><path d="M6 6l12 12M18 6L6 18"/></svg>', ICO_OK = '<svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7"/></svg>', ICO_CAM = '<svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg>', ICO_UP = '<svg viewBox="0 0 24 24"><polyline points="6 14 12 8 18 14"/><polyline points="6 20 12 14 18 20"/></svg>';
+const ICO_ERASE = '<svg viewBox="0 0 24 24"><path d="M4 16l9-10 7 6-6 7H8z"/><path d="M9 11l7 6"/><line x1="12" y1="20" x2="20" y2="20"/></svg>', ICO_TRALL = '<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9.5"/><polyline points="8 9.5 16 9.5"/><path d="M10.5 9.5V7.8h3v1.7"/><path d="M9.2 9.5l.6 6.3h4.4l.6-6.3"/></svg>', ICO_A = function(sz){ return '<svg viewBox="0 0 24 24"><path d="M' + (12 - sz) + ' ' + (19) + 'l' + sz + ' -' + (sz * 2.2) + ' ' + sz + ' ' + (sz * 2.2) + '"/><line x1="' + (12 - sz * 0.6) + '" y1="' + (19 - sz * 0.9) + '" x2="' + (12 + sz * 0.6) + '" y2="' + (19 - sz * 0.9) + '"/></svg>'; };
 const MI = {
   pin:  '<svg viewBox="0 0 24 24"><path d="M9 3h6l-1 6 3 3v2H7v-2l3-3z"/><path d="M12 14v7"/></svg>',   /* [web-album] */
   call: '<svg viewBox="0 0 24 24"><path d="M6.6 4h3l1.4 4-2 1.3a11 11 0 0 0 5.7 5.7l1.3-2 4 1.4v3a2 2 0 0 1-2.2 2A15.5 15.5 0 0 1 4.6 6.2 2 2 0 0 1 6.6 4z"/></svg>',
@@ -1424,7 +1507,7 @@ function ctxOpen(m, x, y){
   items.push({ ic: MI.emo, l: 'Poner emoji', f: function(){ doAct('emo', m); } });
   items.push({ ic: MI.del, l: 'Eliminar', f: function(){ doAct('del', m); } });
   const d = document.createElement('div'); d.id = 'ctx';
-  items.forEach(function(it){ const b = document.createElement('button'); b.type = 'button'; b.innerHTML = it.ic + '<span>' + it.l + '</span>'; b.addEventListener('click', function(){ ctxClose(); it.f(); }); d.appendChild(b); });
+  items.forEach(function(it){ const b = document.createElement('button'); b.type = 'button'; b.innerHTML = it.ic; b.setAttribute('aria-label', it.l); b.addEventListener('click', function(){ ctxClose(); it.f(); }); d.appendChild(b); });
   d.addEventListener('contextmenu', function(e){ e.preventDefault(); });
   document.body.appendChild(d);
   const r = d.getBoundingClientRect();
@@ -1455,7 +1538,7 @@ function ctOpen(kind, val, x, y){
   ];
   const d = document.createElement('div'); d.id = 'ctx';
   const h = document.createElement('div'); h.style.cssText = 'padding:8px 14px 6px;font-size:13px;font-weight:600;word-break:break-all;max-width:260px;'; h.textContent = val; d.appendChild(h);
-  items.forEach(function(it){ const b = document.createElement('button'); b.type = 'button'; b.innerHTML = it.ic + '<span>' + it.l + '</span>'; b.addEventListener('click', function(){ ctxClose(); it.f(); }); d.appendChild(b); });
+  items.forEach(function(it){ const b = document.createElement('button'); b.type = 'button'; b.innerHTML = it.ic; b.setAttribute('aria-label', it.l); b.addEventListener('click', function(){ ctxClose(); it.f(); }); d.appendChild(b); });
   d.addEventListener('contextmenu', function(e){ e.preventDefault(); });
   document.body.appendChild(d);
   const r = d.getBoundingClientRect();
@@ -1479,7 +1562,8 @@ function mdlOpen(title, node, btns){
   bx.appendChild(node);
   const bb = document.createElement('div'); bb.className = 'btns'; let pri = null;
   (btns || []).forEach(function(b){
-    const x = document.createElement('button'); x.type = 'button'; x.textContent = b.l; if(b.k) x.className = b.k;
+    const x = document.createElement('button'); x.type = 'button'; if(b.k) x.className = b.k;
+    x.innerHTML = b.k ? (b.l === 'Tomar foto' ? ICO_CAM : ICO_OK) : ICO_X; x.title = b.l; x.setAttribute('aria-label', b.l);   /* [solo-iconos] */
     x.addEventListener('click', function(){ const r = b.f ? b.f() : undefined; if(r !== false) mdlClose(); });
     if(b.k === 'pri' || b.k === 'dng') pri = x;
     bb.appendChild(x);
@@ -1548,11 +1632,12 @@ function delMsgs(ids){   /* [borrar-todos] */
   box.appendChild(txtNode(n === 1 ? '¿Eliminar este mensaje?' : '¿Eliminar ' + n + ' mensajes?'));
   const opts = [['Eliminar para mí', 'Se borra aquí y en tu teléfono; los demás lo siguen viendo.', false]];
   if(canAll) opts.push(['Eliminar para todos', 'Se borra también en el chat de ' + (c.group ? 'los demás' : (c.name || 'tu contacto')) + '.', true]);
+  const row = document.createElement('div'); row.className = 'optrow'; box.appendChild(row);
   opts.forEach(function(o){
     const b = document.createElement('button'); b.type = 'button'; b.className = 'opt';
-    b.innerHTML = MI.del + '<span>' + o[0] + '<br><small style="color:var(--muted)">' + o[1] + '</small></span>';
+    b.innerHTML = o[2] ? ICO_TRALL : MI.del; b.setAttribute('aria-label', o[0]);
     b.addEventListener('click', function(){ mdlClose(); delRun(c, ids, o[2]); });
-    box.appendChild(b);
+    row.appendChild(b);
   });
   mdlOpen('Eliminar', box, [{ l: 'Cancelar' }]);
 }
@@ -1646,10 +1731,11 @@ function fsMenu(){
   const cur = fsGet(), box = document.createElement('div');
   const AA = '<svg viewBox="0 0 24 24"><path d="M3 19l5-13 5 13"/><line x1="4.8" y1="14" x2="11.2" y2="14"/><path d="M13.5 19l3.5-8.5 3.5 8.5"/><line x1="14.7" y1="16.5" x2="19.3" y2="16.5"/></svg>';
   const OK = '<svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7.5"/></svg>';
-  [['s', 'Pequeño'], ['m', 'Mediano'], ['l', 'Grande']].forEach(function(o){
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.innerHTML = (cur === o[0] ? OK : AA) + '<span>' + o[1] + '</span>';
+  const row = document.createElement('div'); row.className = 'optrow'; box.appendChild(row);
+  [['s', 'Pequeño', 5], ['m', 'Mediano', 7], ['l', 'Grande', 9]].forEach(function(o){
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'opt' + (cur === o[0] ? ' on' : ''); b.innerHTML = ICO_A(o[2]); b.setAttribute('aria-label', o[1]);
     b.addEventListener('click', function(){ mdlClose(); fsSet(o[0]); });
-    box.appendChild(b);
+    row.appendChild(b);
   });
   mdlOpen('Tamaño de letra', box, [{ l: 'Cancelar' }]);
 }
@@ -1662,7 +1748,8 @@ function selBar(){
   document.body.classList.add('selmode');
   if(!bar){
     bar = document.createElement('div'); bar.id = 'selbar';
-    bar.innerHTML = '<span id="selN"></span><button type="button" id="selCopy">Copiar</button><button type="button" id="selDl">Descargar</button><button type="button" id="selPin">Fijar</button><button type="button" id="selFwd">Reenviar</button><button type="button" id="selDel">Eliminar</button><button type="button" id="selX">Cancelar</button>';
+    const sb = function(id, ttl, ic, cls){ return '<button type="button" id="' + id + '" title="' + ttl + '" aria-label="' + ttl + '"' + (cls ? ' class="' + cls + '"' : '') + '>' + ic + '</button>'; };
+    bar.innerHTML = '<span id="selN"></span>' + sb('selCopy', 'Copiar', MI.copy) + sb('selDl', 'Descargar', MI.dl) + sb('selPin', 'Fijar', MI.pin) + sb('selFwd', 'Reenviar', MI.fwd) + sb('selDel', 'Eliminar', MI.del, 'dng') + sb('selX', 'Cancelar', ICO_X);
     document.body.appendChild(bar);
     $('selX').addEventListener('click', selEnd);
     $('selPin').addEventListener('click', function(){ const ids = Object.keys(S.sel || {}); selEnd(); pinMsgs(ids); });
@@ -1747,20 +1834,29 @@ function delChatMenu(){
   const c = S.chats[S.open]; if(!c) return;
   const box = document.createElement('div');
   box.appendChild(txtNode('Se borra también en el teléfono.'));
-  [['Vaciar chat', 'Borra todos los mensajes y archivos; el contacto se queda.', 'clear'], ['Eliminar chat', 'Borra el contacto, los mensajes y los archivos.', 'delchat']].forEach(function(o){
+  const row = document.createElement('div'); row.className = 'optrow'; box.appendChild(row);
+  [['Vaciar chat', ICO_ERASE, 'clear'], ['Eliminar chat', MI.del, 'delchat']].forEach(function(o){
     const b = document.createElement('button'); b.type = 'button'; b.className = 'opt';
-    b.innerHTML = MI.del + '<span>' + o[0] + '<br><small style="color:var(--muted)">' + o[1] + '</small></span>';
+    b.innerHTML = o[1]; b.setAttribute('aria-label', o[0]);
     b.addEventListener('click', function(){ mdlClose(); delChatConfirm(c, o[2]); });
-    box.appendChild(b);
+    row.appendChild(b);
   });
   mdlOpen('Eliminar', box, [{ l: 'Cancelar' }]);
 }
+/* [vaciar-fix] si el telefono no contesta (app vieja sin esta funcion), se avisa en vez de quedarse callado */
+let cactTimer = 0;
+function cactWait(act, cid){
+  clearTimeout(cactTimer);
+  cactTimer = setTimeout(function(){ toast('El teléfono no respondió. Actualiza FOCUS CHAT° en el teléfono e inténtalo de nuevo.'); }, 12000);
+}
+function cactDone(){ clearTimeout(cactTimer); cactTimer = 0; }
 function delChatConfirm(c, act){
   const all = act === 'delchat';
   mdlOpen(all ? 'Eliminar chat' : 'Vaciar chat', txtNode(all ? '¿Eliminar este chat con todos sus mensajes y archivos? También se borra del teléfono.' : '¿Vaciar este chat? Se borran todos los mensajes y archivos de esta conversación también en el teléfono.'), [
     { l: 'Cancelar' },
     { l: all ? 'Sí, eliminar' : 'Sí, vaciar', k: 'dng', f: async function(){
       try{ await send({ t: 'cact', act: act, cid: c.id }); }catch(e){ toast('No se pudo enviar al teléfono.'); return; }
+      cactWait(act, c.id);
       if(all){ toast('Chat eliminado'); handle0({ t: 'chatgone', cid: c.id }); } else toast('Vaciando el chat...');
     } }
   ]);
@@ -1788,9 +1884,10 @@ const SRCH_IC = {
   image: '<svg viewBox="0 0 24 24"><rect x="4" y="5" width="16" height="14" rx="2"/><circle cx="9" cy="10" r="1.6"/><path d="M5 17l5-4.5 3.5 3 2.5-2L19 17"/></svg>',
   video: ICO.play, audio: ICO.mic, file: ICO.clip, lock: MI.lock
 };
+const SRCH_TIC = { all: '<svg viewBox="0 0 24 24"><rect x="4" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="4" width="6.5" height="6.5" rx="1.5"/><rect x="4" y="13.5" width="6.5" height="6.5" rx="1.5"/><rect x="13.5" y="13.5" width="6.5" height="6.5" rx="1.5"/></svg>', image: SRCH_IC.image, video: SRCH_IC.video, audio: SRCH_IC.audio, file: SRCH_IC.file };
 function srchNorm(t){ t = String(t == null ? '' : t).toLowerCase(); try{ return t.normalize('NFD').replace(/[\u0300-\u036f]/g, ''); }catch(e){ return t; } }
 function srchKindOf(m){ if(m.type === 'media' && m.media){ const k = mediaKind(m); return (k === 'image' || k === 'video' || k === 'audio') ? k : 'file'; } return 'text'; }
-function srchTabsRender(){ $('srchTabs').innerHTML = SRCH_TABS.map(function(t){ return '<button type="button" data-k="' + t[0] + '" class="' + (t[0] === srchKind ? 'on' : '') + '">' + t[1] + '</button>'; }).join(''); }
+function srchTabsRender(){ $('srchTabs').innerHTML = SRCH_TABS.map(function(t){ return '<button type="button" data-k="' + t[0] + '" title="' + t[1] + '" aria-label="' + t[1] + '" class="' + (t[0] === srchKind ? 'on' : '') + '">' + (SRCH_TIC[t[0]] || t[1]) + '</button>'; }).join(''); }
 function srchSnippet(text, q){
   const t = String(text || '').replace(/\s+/g, ' ').trim(), cut = function(x){ return esc(x.length > 90 ? x.slice(0, 90) + '\u2026' : x); };
   if(!q) return cut(t);
@@ -1828,7 +1925,7 @@ function srchRun(){
     const th = (r.k === 'image' && !r.locked && r.md && r.md.url) ? '<img alt="" src="' + r.md.url + '">' : (SRCH_IC[r.locked ? 'lock' : r.k] || SRCH_IC.text);
     h += '<div class="srow" data-sid="' + esc(m.id) + '"><div class="sth">' + th + '</div><div class="stx"><div class="st1">' + t1 + '</div><div class="st2">' + esc((who ? who + ' \u00b7 ' : '') + dayLbl(m.ts || 0) + ' \u00b7 ' + tfmt(m.ts)) + '</div></div></div>';
   });
-  if(c.more !== false && c.msgs.length) h += '<div style="text-align:center;padding:8px"><button class="more" id="srchOlder" type="button">Buscar también en mensajes anteriores</button></div>';
+  if(c.more !== false && c.msgs.length) h += '<div style="text-align:center;padding:8px"><button class="more" id="srchOlder" type="button" title="Buscar también en mensajes anteriores" aria-label="Buscar también en mensajes anteriores">' + ICO_UP + '</button></div>';
   list.innerHTML = h;
 }
 function srchOpenFn(){
@@ -1864,7 +1961,7 @@ $('srchIn').addEventListener('input', srchRun);
 $('srchIn').addEventListener('keydown', function(e){ if(e.key === 'Enter') this.blur(); });
 $('srchTabs').addEventListener('click', function(e){ const b = e.target.closest('button'); if(b){ srchKind = b.getAttribute('data-k'); srchTabsRender(); srchRun(); } });
 $('srchList').addEventListener('click', function(e){
-  if(e.target.id === 'srchOlder'){ const c = S.chats[S.open]; if(c && c.msgs.length){ e.target.textContent = 'Cargando...'; send({ t: 'older', cid: c.id, before: c.msgs[0].ts || 0 }).catch(function(){}); } return; }
+  if(e.target.closest('#srchOlder')){ const c = S.chats[S.open]; if(c && c.msgs.length){ e.target.closest('#srchOlder').style.opacity = '.35'; send({ t: 'older', cid: c.id, before: c.msgs[0].ts || 0 }).catch(function(){}); } return; }
   const r = e.target.closest('.srow'); if(r) srchJump(r.getAttribute('data-sid'));
 });
 document.addEventListener('keydown', function(e){ if(e.key === 'Escape' && srchIsOpen) srchClose(); });
@@ -1878,7 +1975,7 @@ $('list').addEventListener('click', function(e){
 });
 $('q').addEventListener('input', function(){ S.q = this.value; renderList(); });
 $('msgs').addEventListener('click', function(e){
-  if(e.target.id === 'olderBtn'){
+  if(e.target.closest('#olderBtn')){
     const c = S.chats[S.open]; if(c && c.msgs.length) send({ t: 'older', cid: c.id, before: c.msgs[0].ts || 0 }).catch(function(){}); return;
   }
   const ux = e.target.closest('[data-upx]'); if(ux){ const it = S.up.filter(function(x){ return x.id === ux.getAttribute('data-upx'); })[0]; if(it && it.err) upRemove(it); return; }
@@ -1936,10 +2033,11 @@ function attMenu(){
   const box = document.createElement('div');
   const CLIP = '<svg viewBox="0 0 24 24"><path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.5 17.2a1.7 1.7 0 0 1-2.4-2.4L14.5 7.5"/></svg>';
   const CAM = '<svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg>';
+  const row = document.createElement('div'); row.className = 'optrow'; box.appendChild(row);
   [['Archivo', CLIP, function(){ $('file').click(); }], ['Cámara', CAM, camOpen]].forEach(function(o){
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.innerHTML = o[1] + '<span>' + o[0] + '</span>';
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.innerHTML = o[1]; b.setAttribute('aria-label', o[0]);
     b.addEventListener('click', function(){ mdlClose(); o[2](); });
-    box.appendChild(b);
+    row.appendChild(b);
   });
   mdlOpen('Adjuntar', box, [{ l: 'Cancelar' }]);
 }
@@ -1968,6 +2066,31 @@ $('camBtn').addEventListener('click', camOpen);
 $('file').addEventListener('change', function(){ const fl = Array.prototype.slice.call(this.files || []); this.value = ''; sendFiles(fl); });
 $('backBtn').addEventListener('click', function(){ document.body.classList.remove('conv'); });
 $('outBtn').addEventListener('click', function(){ if(confirm('¿Cerrar la sesión en este computador?')) endSession(false); });
+
+/* ---------- [scroll-focus] la barra de desplazamiento solo aparece mientras se hace scroll ---------- */
+(function(){
+  const timers = new WeakMap();
+  document.addEventListener('scroll', function(e){
+    let el = e.target; if(el === document || !el || el.nodeType !== 1) el = document.documentElement;
+    el.classList.add('sb-on');
+    clearTimeout(timers.get(el));
+    timers.set(el, setTimeout(function(){ el.classList.remove('sb-on'); }, 900));
+  }, true);
+})();
+
+/* ---------- [sin-textos] ningun icono muestra texto al pasar el mouse: el title pasa a aria-label (lectores de pantalla) ---------- */
+(function(){
+  function fix(el){
+    if(!el || el.nodeType !== 1 || !el.hasAttribute('title')) return;
+    const t = el.getAttribute('title');
+    if(t && !el.hasAttribute('aria-label') && /^(BUTTON|A)$/.test(el.tagName)) el.setAttribute('aria-label', t);
+    el.removeAttribute('title');
+  }
+  function sweep(root){ if(!root || root.nodeType !== 1) return; fix(root); const l = root.querySelectorAll('[title]'); for(let i = 0; i < l.length; i++) fix(l[i]); }
+  sweep(document.documentElement);
+  new MutationObserver(function(ms){ ms.forEach(function(m){ if(m.type === 'attributes') fix(m.target); else m.addedNodes.forEach(sweep); }); })
+    .observe(document.documentElement, { subtree: true, childList: true, attributes: true, attributeFilter: ['title'] });
+})();
 
 /* ---------- arranque ---------- */
 (async function(){
