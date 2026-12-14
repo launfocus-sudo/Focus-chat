@@ -14,6 +14,7 @@
   :root{
     --bg:#e6e2d9; --accent:#b98a73; --text:#3a332a; --muted:#8d857a; --card:#eeeae1; --mine:#d8c3b5; --line:#d3cdc1;
     --sh-d:#c4beb2; --sh-l:#f6f3ec;
+    --nm:var(--text); --tm:var(--muted); --pv:var(--muted); --ic:var(--text); --ib:var(--bg); --it:var(--text); --bme:var(--bg); --bth:var(--bg); --btt:var(--text);
   }
   *{ box-sizing:border-box; }
   html,body{ height:100%; margin:0; }
@@ -42,7 +43,7 @@
   .side-head{ display:flex; align-items:center; gap:12px; padding:16px 16px 10px; }
   .side-head .brand{ flex:1; font-size:15px; }
   .iconbtn{ width:38px; height:38px; border-radius:50%; border:0; background:var(--card); box-shadow:3px 3px 8px var(--sh-d), -3px -3px 8px var(--sh-l);
-    display:inline-flex; align-items:center; justify-content:center; color:var(--text); flex:none; }
+    display:inline-flex; align-items:center; justify-content:center; color:var(--ic); flex:none; }
   .iconbtn:active{ box-shadow:inset 2px 2px 6px var(--sh-d), inset -2px -2px 6px var(--sh-l); }
   .iconbtn svg{ width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
   .search{ margin:6px 16px 12px; }
@@ -55,15 +56,18 @@
   .row{ display:flex; gap:12px; align-items:center; padding:10px 10px; border-radius:16px; cursor:pointer; margin-bottom:4px; }
   .row:hover{ background:rgba(127,127,127,.09); }
   .row.sel{ background:var(--card); box-shadow:inset 2px 2px 6px var(--sh-d), inset -2px -2px 6px var(--sh-l); }
-  .av{ width:46px; height:46px; border-radius:50%; flex:none; background:var(--card); color:var(--accent); display:flex; align-items:center; justify-content:center;
-    font-weight:600; font-size:18px; overflow:hidden; box-shadow:2px 2px 6px var(--sh-d), -2px -2px 6px var(--sh-l); }
-  .av img{ width:100%; height:100%; object-fit:cover; }
+  /* Marco POLAROID igual que la app (borde del color del marco del tema, base ancha abajo). --fr lo manda el telefono. */
+  .av{ width:54px; height:62px; border-radius:0; flex:none; box-sizing:border-box; padding:4px 3px 0 3px; background:var(--fr,var(--card)); color:var(--accent); display:flex; align-items:flex-start; justify-content:center;
+    font-weight:600; font-size:18px; overflow:hidden; box-shadow:2px 3px 7px var(--sh-d), -2px -2px 6px var(--sh-l); }
+  .av img{ width:48px; height:48px; flex:none; object-fit:cover; display:block; background:rgba(127,127,127,.16); }
+  .av-i{ width:48px; height:48px; flex:none; display:flex; align-items:center; justify-content:center; background:rgba(127,127,127,.16); }
+  .av > svg{ margin-top:13px; }
   .row-mid{ flex:1; min-width:0; }
   .row-top{ display:flex; gap:8px; align-items:baseline; }
-  .row-name{ flex:1; min-width:0; font-weight:600; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .row-time{ font-size:12px; color:var(--muted); flex:none; }
+  .row-name{ flex:1; min-width:0; font-weight:600; color:var(--nm); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .row-time{ font-size:12px; color:var(--tm); flex:none; }
   .row-tag{ font-size:11px; font-weight:500; text-transform:uppercase; letter-spacing:.03em; color:var(--muted); white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
-  .row-last{ color:var(--muted); font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
+  .row-last{ color:var(--pv); font-size:13.5px; white-space:nowrap; overflow:hidden; text-overflow:ellipsis; }
   .badge{ background:var(--accent); color:var(--bg); border-radius:11px; min-width:21px; height:21px; font-size:12px; display:inline-flex; align-items:center; justify-content:center; padding:0 6px; margin-left:6px; flex:none; }
   .arch-toggle{ text-align:center; padding:10px; color:var(--muted); font-size:13px; cursor:pointer; }
 
@@ -71,7 +75,7 @@
   .empty{ flex:1; display:flex; flex-direction:column; align-items:center; justify-content:center; color:var(--muted); gap:8px; text-align:center; padding:30px; }
   .empty .brand{ font-size:22px; }
   .conv-head{ display:flex; align-items:center; gap:12px; padding:12px 20px; border-bottom:1px solid var(--line); }
-  .conv-head .nm{ font-weight:600; font-size:16px; }
+  .conv-head .nm{ font-weight:600; font-size:16px; color:var(--nm); }
   .conv-head .sub{ font-size:12px; color:var(--muted); }
   #msgs{ flex:1; overflow:auto; padding:18px 8% 10px; display:flex; flex-direction:column; gap:6px; }
   .day{ align-self:center; background:var(--card); color:var(--muted); font-size:12px; border-radius:12px; padding:3px 12px; margin:10px 0 4px; }
@@ -79,8 +83,8 @@
     box-shadow:2px 2px 6px var(--sh-d), -2px -2px 6px var(--sh-l); }
   .b{ max-width:min(560px,78%); padding:8px 12px 6px; border-radius:16px; background:var(--bg); position:relative; word-wrap:break-word; overflow-wrap:anywhere;
     box-shadow:3px 3px 7px var(--sh-d), -3px -3px 7px var(--sh-l); }
-  .b.me{ align-self:flex-end; }
-  .b.them{ align-self:flex-start; }
+  .b.me{ align-self:flex-end; background:var(--bme); color:var(--btt); }
+  .b.them{ align-self:flex-start; background:var(--bth); color:var(--btt); }
   .b .who{ font-size:12px; font-weight:600; color:var(--accent); margin-bottom:2px; }
   .b .txt{ white-space:pre-wrap; }
   .b .rp{ border-left:3px solid var(--accent); background:rgba(127,127,127,.14); border-radius:8px; padding:4px 9px; margin:0 0 6px; cursor:pointer; overflow:hidden; }
@@ -104,10 +108,10 @@
   .dl{ display:inline-block; margin-top:6px; font-size:11px; }
   .composer{ display:flex; gap:10px; align-items:flex-end; padding:12px 20px 16px; border-top:1px solid var(--line); }
   /* [pill] barra de escribir igual que la app: lupa y emoji a la izquierda, adjuntar y camara a la derecha */
-  .pill{ flex:1; min-width:0; display:flex; align-items:flex-end; gap:2px; padding:2px 6px; border-radius:24px; background:var(--bg);
+  .pill{ flex:1; min-width:0; display:flex; align-items:flex-end; gap:2px; padding:2px 6px; border-radius:24px; background:var(--ib);
     box-shadow:inset 3px 3px 7px var(--sh-d), inset -3px -3px 7px var(--sh-l); }
-  .pill textarea{ flex:1; min-width:0; resize:none; max-height:140px; border:0; outline:0; border-radius:0; padding:11px 8px; background:transparent; color:var(--text); font:inherit; box-shadow:none; }
-  .pbtn{ width:34px; height:42px; flex:none; border:0; background:transparent; color:var(--text); opacity:.78; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; }
+  .pill textarea{ flex:1; min-width:0; resize:none; max-height:140px; border:0; outline:0; border-radius:0; padding:11px 8px; background:transparent; color:var(--it); font:inherit; box-shadow:none; }
+  .pbtn{ width:34px; height:42px; flex:none; border:0; background:transparent; color:var(--ic); opacity:.78; display:inline-flex; align-items:center; justify-content:center; border-radius:50%; }
   .pbtn:hover,.pbtn.on{ opacity:1; }
   .pbtn svg{ width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1.6; stroke-linecap:round; stroke-linejoin:round; }
   .pill-r{ display:inline-flex; }
@@ -284,7 +288,7 @@
 <div id="app" class="hidden">
   <div class="side">
     <div class="side-head">
-      <div class="av" id="meAv">?</div>
+      <div class="av" id="meAv"><span class="av-i">?</span></div>
       <div class="brand" id="meBrand"><div id="meNm">FOCUS CHAT°</div><div class="brand-sub hidden" id="meSub">FOCUS CHAT°</div></div>
       <button class="iconbtn" id="outBtn" title="Cerrar sesión" aria-label="Cerrar sesión"><svg viewBox="0 0 24 24"><path d="M9 4H5v16h4"/><polyline points="16 8 20 12 16 16"/><line x1="20" y1="12" x2="9" y2="12"/></svg></button>
     </div>
@@ -518,13 +522,18 @@ function applyTheme(t){
   if(!t || !/^#[0-9a-f]{6}$/i.test(t.bg || '') || !/^#[0-9a-f]{6}$/i.test(t.accent || '')) return;
   const hx = function(x){ return /^#[0-9a-f]{6}$/i.test(x || ''); };
   const r = document.documentElement.style, dark = !!t.dark;
-  let text = hx(t.text) ? t.text : (dark ? '#ece6d8' : '#3a332a');
-  if(!dark) text = mix(text, '#000000', 0.45);   // solo web: textos mas oscuros en los temas claros
+  let text = hx(t.text) ? t.text : (dark ? '#ece6d8' : '#3a332a');   // el color de texto es EXACTAMENTE el de la app (antes la web lo oscurecia)
   r.setProperty('--bg', t.bg); r.setProperty('--accent', t.accent); r.setProperty('--text', text);
   r.setProperty('--muted', mix(t.bg, text, dark ? 0.55 : 0.75));
   // Igual que la app: burbujas, botones y tarjetas del MISMO color del fondo; solo las sombras las separan.
   r.setProperty('--card', t.bg);
+  r.setProperty('--fr', hx(t.fr) ? t.fr : mix(t.bg, '#ffffff', 0.18));   // marco polaroid: el mismo del telefono (igual que la app si es una app vieja)
   r.setProperty('--mine', t.bg);
+  /* colores medidos en la app (si la app es vieja y no los manda, se usan los de siempre) */
+  [['nm', '--nm', text], ['tm', '--tm', t.accent], ['pv', '--pv', mix(t.bg, text, dark ? 0.55 : 0.75)], ['ic', '--ic', text], ['it', '--it', text], ['btt', '--btt', text], ['ib', '--ib', t.bg], ['bth', '--bth', t.bg]].forEach(function(k){
+    r.setProperty(k[1], hx(t[k[0]]) ? t[k[0]] : k[2]);
+  });
+  r.setProperty('--bme', t.bg);
   r.setProperty('--line', mix(t.bg, text, 0.14));
   // Las sombras salen del tema del telefono (si es una app vieja que no las manda, se calculan).
   r.setProperty('--sh-d', hx(t.sd) ? t.sd : (dark ? mix(t.bg, '#000000', 0.5) : mix(t.bg, '#000000', 0.16)));
@@ -683,7 +692,7 @@ function connTick(){
   if(loopBusy && now - loopLast >= 30000) loopBusy = false;      // vuelta colgada: se libera
   const silent = now - S.lastPhone;
   /* latido: cada 8 s si el telefono responde; si calla, "sync" cada vez mas espaciado (no llena el buzon) */
-  const every = silent < 40000 ? 8000 : silent < 300000 ? 30000 : 90000;
+  const every = silent < 40000 ? 8000 : silent < 180000 ? 15000 : silent < 600000 ? 30000 : 90000;   /* [despertar] el telefono dormido nos detecta por estas filas nuevas */
   if(now - lastPing >= every){
     lastPing = now;
     if(silent < 40000) send({ t: 'ping' }).catch(function(){}); else { S.lastSync = now; send({ t: 'sync' }).catch(function(){}); }
@@ -691,7 +700,7 @@ function connTick(){
   const b = $('banner');
   const srvDown = loopFail >= 2 || (navigator.onLine === false);
   if(srvDown){ b.textContent = 'Sin internet o sin acceso al servidor. Reintentando automáticamente...'; b.classList.remove('hidden'); }
-  else if(silent > 40000){ b.textContent = 'El teléfono no responde. Reintentando automáticamente... (debe tener internet y FOCUS CHAT activo)'; b.classList.remove('hidden'); }
+  else if(silent > 40000){ b.textContent = silent > 120000 ? 'El teléfono no responde. Abre FOCUS CHAT en el teléfono para reconectar. Se sigue intentando solo...' : 'El teléfono no responde. Reintentando automáticamente... (debe tener internet y FOCUS CHAT activo)'; b.classList.remove('hidden'); }
   else b.classList.add('hidden');
 }
 bgInterval(connTick, 500);
@@ -709,6 +718,22 @@ function mergeMsgs(c, ms, tmp){
   (ms || []).forEach(function(m){ if(idx[m.id] !== undefined) c.msgs[idx[m.id]] = m; else { idx[m.id] = c.msgs.length; c.msgs.push(m); } });
   c.msgs.sort(function(a, b){ return (a.ts || 0) - (b.ts || 0); });
 }
+/* [web-sync] "foto" del telefono (respuesta a sync): lo que la web tenga dentro de esa ventana y el telefono ya no tenga (chat vaciado, mensajes
+   borrados mientras la web estaba cerrada o sin conexion) se quita. Los mensajes aun sin enviar (tmp) se respetan. */
+function snapReconcile(c, ms, cnt){
+  const keep = {}; let minTs = Infinity;
+  ms.forEach(function(m){ keep[m.id] = 1; if((m.ts || 0) < minTs) minTs = m.ts || 0; });
+  const older = c.msgs.filter(function(m){ return !/^tmp/.test(m.id) && (m.ts || 0) < minTs; }).length;
+  const olderOk = ms.length > 0 && typeof cnt === 'number' && older + ms.length <= cnt;   // si la web tiene MAS que el telefono, lo antiguo tambien esta desactualizado
+  const drop = [];
+  c.msgs = c.msgs.filter(function(m){
+    const ok = keep[m.id] || /^tmp/.test(m.id) || (olderOk && (m.ts || 0) < minTs);
+    if(!ok) drop.push(m.id); return ok;
+  });
+  drop.forEach(function(id){ try{ dropMedia(id); }catch(e){} });
+  if(S.sel && drop.length){ drop.forEach(function(id){ delete S.sel[id]; }); if(!Object.keys(S.sel).length) S.sel = null; try{ selBar(); }catch(e){} }
+  const last = c.msgs[c.msgs.length - 1]; if(last && last.ts) c.ts = last.ts;
+}
 function handle(o){ handle0(o); if(o && o.t !== 'ping' && S.key) cacheSave(); }
 function handle0(o){
   const t = o && o.t;
@@ -716,13 +741,22 @@ function handle0(o){
   if(t === 'bye'){ endSession(true); return; }
   if(t === 'me'){ S.me = { name: o.name || '', photo: o.photo || '' }; applyTheme(o.theme); renderMe(); return; }
   if(t === 'theme'){ applyTheme(o.theme); return; }
-  if(t === 'ready'){ S.ready = true; if(S.cached){ S.cached = false; Object.keys(S.chats).forEach(function(k){ if(!S.seen[k]) delete S.chats[k]; }); } renderList(); return; }
+  if(t === 'ready'){
+    S.ready = true;
+    /* [web-sync] el telefono manda los chats que existen AHORA: los que la web aun tenga y ya no existan, se quitan */
+    if(Array.isArray(o.ids)){
+      const ok = {}; o.ids.forEach(function(id){ ok[id] = 1; });
+      Object.keys(S.chats).forEach(function(k){ if(!ok[k]) handle0({ t: 'chatgone', cid: k }); });
+    }
+    if(S.cached){ S.cached = false; Object.keys(S.chats).forEach(function(k){ if(!S.seen[k]) delete S.chats[k]; }); } renderList(); return; }
   if(t === 'chat'){
     const c = chatOf(o.c.id), m = o.c; if(S.seen) S.seen[o.c.id] = 1;
     c.name = m.name; c.group = !!m.group; c.ts = m.ts || 0; c.unread = m.unread || 0; c.pinned = !!m.pinned; c.archived = !!m.archived; c.tag = c.group ? '' : String(m.tag || '').slice(0, 20);
     if(m.photo !== undefined) c.photo = m.photo;
     if(S.open === c.id && c.unread){ c.unread = 0; send({ t: 'read', cid: c.id }).catch(function(){}); }
-    mergeMsgs(c, o.ms); upCheck(c); renderList(); if(S.open === c.id) renderMsgs(true); updateTitle(); return;
+    if(o.snap) snapReconcile(c, o.ms || [], o.cnt);
+    mergeMsgs(c, o.ms); if(o.snap && typeof o.cnt === 'number') c.more = o.cnt > c.msgs.length;
+    upCheck(c); renderList(); if(S.open === c.id) renderMsgs(true); updateTitle(); return;
   }
   if(t === 'msg'){
     const c = chatOf(o.cid); if(o.c){ c.name = o.c.name; c.ts = o.c.ts || c.ts; }
@@ -764,7 +798,7 @@ function handle0(o){
 
 /* ---------- pantalla ---------- */
 function ini(n){ return esc((String(n || '?').trim().charAt(0) || '?').toUpperCase()); }
-function avHtml(name, photo){ return photo ? '<img alt="" src="' + esc(photo) + '">' : ini(name); }
+function avHtml(name, photo){ return photo ? '<img alt="" src="' + esc(photo) + '">' : '<span class="av-i">' + ini(name) + '</span>'; }
 function renderMe(){
   $('meAv').innerHTML = avHtml(S.me.name, S.me.photo); $('meAv').title = S.me.name || '';
   const nm = String(S.me.name || '').trim();
