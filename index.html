@@ -34,7 +34,7 @@
   .qr-box{ background:#fff; border-radius:18px; padding:14px; width:292px; height:292px; display:flex; align-items:center; justify-content:center; flex:none; position:relative; }
   .qr-box canvas{ width:264px; height:264px; image-rendering:pixelated; }
   .qr-note{ margin-top:16px; font-size:13px; color:var(--muted); }
-  #loginErr{ color:#b4483a; margin-top:10px; font-size:13px; }
+  #loginErr{ color:var(--accent); margin-top:10px; font-size:13px; }
   @media (max-width:760px){ .login-card{ flex-direction:column; gap:26px; padding:28px; } }
 
   /* ---------- aplicacion ---------- */
@@ -98,7 +98,7 @@
   .b a{ color:inherit; text-decoration:underline; }
   .b .ct{ text-decoration:underline; text-underline-offset:2px; cursor:pointer; }
   .b .meta{ font-size:11px; color:var(--accent); opacity:.9; text-align:right; margin-top:2px; user-select:none; }
-  .b.fail .meta{ color:#b4483a; }
+  .b.fail .meta{ color:var(--accent); }
   .card{ display:flex; gap:10px; align-items:center; background:rgba(0,0,0,.05); border-radius:12px; padding:9px 12px; cursor:pointer; min-width:210px; }
   .card .ic{ font-size:22px; display:inline-flex; }
   .card .ic svg{ width:24px; height:24px; stroke-width:1.4; }
@@ -156,19 +156,19 @@
   .b.al .meta{ padding:0 6px; }
   .pinb{ display:inline-flex; width:12px; height:12px; margin-right:3px; opacity:.85; vertical-align:-1px; } .pinb svg{ width:100%; height:100%; fill:none; stroke:currentColor; stroke-width:1.9; stroke-linecap:round; stroke-linejoin:round; }
   /* [visor] */
-  #vw{ position:fixed; inset:0; z-index:80; background:rgba(8,8,10,.94); display:flex; align-items:center; justify-content:center; touch-action:none; user-select:none; -webkit-user-select:none; }
+  #vw{ position:fixed; inset:0; z-index:80; background:color-mix(in srgb, var(--bg) 94%, transparent); color:var(--text); display:flex; align-items:center; justify-content:center; touch-action:none; user-select:none; -webkit-user-select:none; }
   #vw .stage{ position:absolute; inset:0; overflow:hidden; display:flex; align-items:center; justify-content:center; cursor:grab; touch-action:none; }
   #vw .stage.pan{ cursor:grabbing; }
   #vw img{ max-width:94vw; max-height:88vh; object-fit:contain; transform-origin:center center; will-change:transform; -webkit-user-drag:none; border-radius:4px; }
-  #vw .bar{ position:absolute; top:0; left:0; right:0; display:flex; align-items:center; gap:4px; padding:10px 14px; color:#eee; z-index:2; background:linear-gradient(rgba(0,0,0,.55),transparent); }
+  #vw .bar{ position:absolute; top:0; left:0; right:0; display:flex; align-items:center; gap:4px; padding:10px 14px; color:var(--text); z-index:2; background:linear-gradient(var(--bg),transparent); }
   #vw .bar .nm{ flex:1; font-size:13px; opacity:.8; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
   #vw .bar .cnt{ font-size:13px; opacity:.85; margin-right:8px; }
-  #vw button{ border:0; background:rgba(255,255,255,.1); color:#fff; width:38px; height:38px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; padding:0; cursor:pointer; }
-  #vw button:hover{ background:rgba(255,255,255,.22); }
+  #vw button{ border:0; background:transparent; color:var(--text); width:38px; height:38px; border-radius:50%; display:inline-flex; align-items:center; justify-content:center; padding:0; cursor:pointer; }
+  #vw button:hover{ background:color-mix(in srgb, var(--accent) 22%, transparent); }
   #vw svg{ width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
   #vw .nav{ position:absolute; top:50%; transform:translateY(-50%); z-index:2; width:46px; height:46px; }
   #vw .prev{ left:12px; } #vw .next{ right:12px; }
-  #vw .bad{ position:absolute; color:#ddd; text-align:center; padding:20px; font-size:14px; max-width:320px; }
+  #vw .bad{ position:absolute; color:var(--muted); text-align:center; padding:20px; font-size:14px; max-width:320px; }
   @media (max-width:640px){ #vw .nav{ width:38px; height:38px; opacity:.8; } }
   body.selmode .acts{ visibility:hidden; }
   .b .meta{ flex-wrap:wrap; }
@@ -203,7 +203,7 @@
   #mdl .btns{ display:flex; gap:8px; justify-content:flex-end; margin-top:16px; }
   #mdl .btns button{ border:0; border-radius:16px; padding:9px 16px; background:var(--bg); box-shadow:3px 3px 8px var(--sh-d), -3px -3px 8px var(--sh-l); font-size:14px; }
   #mdl .btns button.pri{ color:var(--accent); font-weight:600; }
-  #mdl .btns button.dng{ color:#b4483a; font-weight:600; }
+  #mdl .btns button.dng{ color:var(--accent); font-weight:600; }
   #mdl .emo{ display:grid; grid-template-columns:repeat(6,1fr); gap:6px; }
   #mdl .emo button{ border:0; background:transparent; font-size:24px; padding:6px 0; border-radius:12px; }
   #mdl .emo button:hover{ background:rgba(127,127,127,.15); }
@@ -214,7 +214,7 @@
   .b .card .sz{ font-size:calc(var(--msgfs) - 2.5px); }
   /* [pdfthumb] miniatura de PDF */
   .pdfc{ border-radius:12px; overflow:hidden; background:rgba(0,0,0,.05); min-width:210px; max-width:300px; }
-  .pdfth{ display:flex; align-items:center; justify-content:center; height:150px; background:#fff; overflow:hidden; color:#9a9a9a; }
+  .pdfth{ display:flex; align-items:center; justify-content:center; height:150px; background:var(--card); overflow:hidden; color:var(--muted); }
   .pdfth img{ width:100%; height:100%; object-fit:cover; object-position:top; display:block; }
   .pdfth svg{ width:38px; height:38px; stroke-width:1.2; }
   .pdfin{ padding:9px 12px; }
@@ -239,7 +239,7 @@
   .pring.spin svg{ animation:pspin 1s linear infinite; }
   @keyframes pspin{ from{ transform:rotate(-90deg); } to{ transform:rotate(270deg); } }
   .pdfth .pring{ width:46px; height:46px; }
-  .b.up .card{ cursor:default; } .b.up.err .sz{ color:#b4483a; } .b.up.err .card{ cursor:pointer; }
+  .b.up .card{ cursor:default; } .b.up.err .sz{ color:var(--accent); } .b.up.err .card{ cursor:pointer; }
   /* [buscar] panel de busqueda del chat (igual que la app) */
   #srch{ flex:1; min-height:0; display:flex; flex-direction:column; }
   .srch-top{ flex:none; display:flex; align-items:center; gap:8px; padding:10px 20px 4px; }
@@ -274,18 +274,13 @@
   #selbar button{ width:36px; height:34px; padding:0; display:inline-flex; align-items:center; justify-content:center; color:var(--text); opacity:.85; }
   #selbar button:hover{ opacity:1; }
   #selbar svg{ width:19px; height:19px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
-  #selbar button.dng{ color:#b4483a; }
+  #selbar button.dng{ color:var(--accent); }
   #selbar{ left:calc(50% + min(180px,21vw)); top:18px; }
   @media (max-width:760px){ #selbar{ left:50%; } }
-  #mdl .btns{ gap:6px; }
-  #mdl .btns button{ width:42px; height:38px; padding:0; background:transparent; box-shadow:none; display:inline-flex; align-items:center; justify-content:center; opacity:.85; }
-  #mdl .btns button:hover{ opacity:1; background:rgba(127,127,127,.12); }
-  #mdl .btns button svg{ width:21px; height:21px; stroke:currentColor; fill:none; stroke-width:1.8; stroke-linecap:round; stroke-linejoin:round; }
   #srchTabs{ gap:2px; }
   #srchTabs button{ width:44px; height:38px; padding:0; display:inline-flex; align-items:center; justify-content:center; }
   #srchTabs button svg{ width:20px; height:20px; stroke:currentColor; fill:none; stroke-width:1.7; stroke-linecap:round; stroke-linejoin:round; }
   #vw button{ background:transparent; }
-  #vw button:hover{ background:rgba(255,255,255,.14); }
 
   /* ===== [fotos-grandes] foto de perfil (arriba) y foto del contacto dentro del chat, mas grandes ===== */
   #meAv{ width:76px; height:88px; padding:5px 4px 0; font-size:26px; }
@@ -323,17 +318,6 @@
   html[data-theme="royal"] .side .row.sel{ background:#12301F; box-shadow:inset 2px 2px 6px #030A06, inset -2px -2px 6px #1F4A38; }
   html[data-theme="royal"] .side .badge{ background:#C7A870; color:#0E231A; }
 
-  /* ===== [sin-textos] menus y opciones: solo iconos, sin texto ===== */
-  #ctx{ min-width:0; display:flex; flex-wrap:wrap; justify-content:center; gap:2px; max-width:236px; padding:6px; }
-  #ctx > div{ flex:1 1 100%; }
-  #ctx button{ width:44px; height:42px; padding:0; justify-content:center; gap:0; }
-  #ctx button svg{ width:20px; height:20px; }
-  #ctx button span{ display:none; }
-  #mdl .opt{ display:inline-flex; width:52px; height:46px; padding:0; justify-content:center; gap:0; }
-  #mdl .opt svg{ width:23px; height:23px; }
-  #mdl .opt span{ display:none; }
-  #mdl .opt.on{ box-shadow:inset 2px 2px 5px var(--sh-d), inset -2px -2px 5px var(--sh-l); }
-  #mdl .optrow{ display:flex; flex-wrap:wrap; justify-content:center; gap:6px; margin-top:6px; }
 </style>
 </head>
 <body>
@@ -1507,7 +1491,7 @@ function ctxOpen(m, x, y){
   items.push({ ic: MI.emo, l: 'Poner emoji', f: function(){ doAct('emo', m); } });
   items.push({ ic: MI.del, l: 'Eliminar', f: function(){ doAct('del', m); } });
   const d = document.createElement('div'); d.id = 'ctx';
-  items.forEach(function(it){ const b = document.createElement('button'); b.type = 'button'; b.innerHTML = it.ic; b.setAttribute('aria-label', it.l); b.addEventListener('click', function(){ ctxClose(); it.f(); }); d.appendChild(b); });
+  items.forEach(function(it){ const b = document.createElement('button'); b.type = 'button'; b.innerHTML = it.ic + '<span>' + it.l + '</span>'; b.addEventListener('click', function(){ ctxClose(); it.f(); }); d.appendChild(b); });
   d.addEventListener('contextmenu', function(e){ e.preventDefault(); });
   document.body.appendChild(d);
   const r = d.getBoundingClientRect();
@@ -1538,7 +1522,7 @@ function ctOpen(kind, val, x, y){
   ];
   const d = document.createElement('div'); d.id = 'ctx';
   const h = document.createElement('div'); h.style.cssText = 'padding:8px 14px 6px;font-size:13px;font-weight:600;word-break:break-all;max-width:260px;'; h.textContent = val; d.appendChild(h);
-  items.forEach(function(it){ const b = document.createElement('button'); b.type = 'button'; b.innerHTML = it.ic; b.setAttribute('aria-label', it.l); b.addEventListener('click', function(){ ctxClose(); it.f(); }); d.appendChild(b); });
+  items.forEach(function(it){ const b = document.createElement('button'); b.type = 'button'; b.innerHTML = it.ic + '<span>' + it.l + '</span>'; b.addEventListener('click', function(){ ctxClose(); it.f(); }); d.appendChild(b); });
   d.addEventListener('contextmenu', function(e){ e.preventDefault(); });
   document.body.appendChild(d);
   const r = d.getBoundingClientRect();
@@ -1562,8 +1546,7 @@ function mdlOpen(title, node, btns){
   bx.appendChild(node);
   const bb = document.createElement('div'); bb.className = 'btns'; let pri = null;
   (btns || []).forEach(function(b){
-    const x = document.createElement('button'); x.type = 'button'; if(b.k) x.className = b.k;
-    x.innerHTML = b.k ? (b.l === 'Tomar foto' ? ICO_CAM : ICO_OK) : ICO_X; x.title = b.l; x.setAttribute('aria-label', b.l);   /* [solo-iconos] */
+    const x = document.createElement('button'); x.type = 'button'; x.textContent = b.l; if(b.k) x.className = b.k;
     x.addEventListener('click', function(){ const r = b.f ? b.f() : undefined; if(r !== false) mdlClose(); });
     if(b.k === 'pri' || b.k === 'dng') pri = x;
     bb.appendChild(x);
@@ -1632,12 +1615,11 @@ function delMsgs(ids){   /* [borrar-todos] */
   box.appendChild(txtNode(n === 1 ? '¿Eliminar este mensaje?' : '¿Eliminar ' + n + ' mensajes?'));
   const opts = [['Eliminar para mí', 'Se borra aquí y en tu teléfono; los demás lo siguen viendo.', false]];
   if(canAll) opts.push(['Eliminar para todos', 'Se borra también en el chat de ' + (c.group ? 'los demás' : (c.name || 'tu contacto')) + '.', true]);
-  const row = document.createElement('div'); row.className = 'optrow'; box.appendChild(row);
   opts.forEach(function(o){
     const b = document.createElement('button'); b.type = 'button'; b.className = 'opt';
-    b.innerHTML = o[2] ? ICO_TRALL : MI.del; b.setAttribute('aria-label', o[0]);
+    b.innerHTML = MI.del + '<span>' + o[0] + '<br><small style="color:var(--muted)">' + o[1] + '</small></span>';
     b.addEventListener('click', function(){ mdlClose(); delRun(c, ids, o[2]); });
-    row.appendChild(b);
+    box.appendChild(b);
   });
   mdlOpen('Eliminar', box, [{ l: 'Cancelar' }]);
 }
@@ -1731,11 +1713,10 @@ function fsMenu(){
   const cur = fsGet(), box = document.createElement('div');
   const AA = '<svg viewBox="0 0 24 24"><path d="M3 19l5-13 5 13"/><line x1="4.8" y1="14" x2="11.2" y2="14"/><path d="M13.5 19l3.5-8.5 3.5 8.5"/><line x1="14.7" y1="16.5" x2="19.3" y2="16.5"/></svg>';
   const OK = '<svg viewBox="0 0 24 24"><polyline points="5 12.5 10 17.5 19 7.5"/></svg>';
-  const row = document.createElement('div'); row.className = 'optrow'; box.appendChild(row);
-  [['s', 'Pequeño', 5], ['m', 'Mediano', 7], ['l', 'Grande', 9]].forEach(function(o){
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'opt' + (cur === o[0] ? ' on' : ''); b.innerHTML = ICO_A(o[2]); b.setAttribute('aria-label', o[1]);
+  [['s', 'Pequeño'], ['m', 'Mediano'], ['l', 'Grande']].forEach(function(o){
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.innerHTML = (cur === o[0] ? OK : AA) + '<span>' + o[1] + '</span>';
     b.addEventListener('click', function(){ mdlClose(); fsSet(o[0]); });
-    row.appendChild(b);
+    box.appendChild(b);
   });
   mdlOpen('Tamaño de letra', box, [{ l: 'Cancelar' }]);
 }
@@ -1834,12 +1815,11 @@ function delChatMenu(){
   const c = S.chats[S.open]; if(!c) return;
   const box = document.createElement('div');
   box.appendChild(txtNode('Se borra también en el teléfono.'));
-  const row = document.createElement('div'); row.className = 'optrow'; box.appendChild(row);
-  [['Vaciar chat', ICO_ERASE, 'clear'], ['Eliminar chat', MI.del, 'delchat']].forEach(function(o){
+  [['Vaciar chat', 'Borra todos los mensajes y archivos; el contacto se queda.', 'clear', ICO_ERASE], ['Eliminar chat', 'Borra el contacto, los mensajes y los archivos.', 'delchat', MI.del]].forEach(function(o){
     const b = document.createElement('button'); b.type = 'button'; b.className = 'opt';
-    b.innerHTML = o[1]; b.setAttribute('aria-label', o[0]);
+    b.innerHTML = o[3] + '<span>' + o[0] + '<br><small style="color:var(--muted)">' + o[1] + '</small></span>';
     b.addEventListener('click', function(){ mdlClose(); delChatConfirm(c, o[2]); });
-    row.appendChild(b);
+    box.appendChild(b);
   });
   mdlOpen('Eliminar', box, [{ l: 'Cancelar' }]);
 }
@@ -2033,11 +2013,10 @@ function attMenu(){
   const box = document.createElement('div');
   const CLIP = '<svg viewBox="0 0 24 24"><path d="M20 11.5l-8 8a5 5 0 0 1-7-7l8.5-8.5a3.3 3.3 0 0 1 4.7 4.7L9.5 17.2a1.7 1.7 0 0 1-2.4-2.4L14.5 7.5"/></svg>';
   const CAM = '<svg viewBox="0 0 24 24"><path d="M4 8h3l1.6-2.4h6.8L17 8h3v11H4z"/><circle cx="12" cy="13.2" r="3.4"/></svg>';
-  const row = document.createElement('div'); row.className = 'optrow'; box.appendChild(row);
   [['Archivo', CLIP, function(){ $('file').click(); }], ['Cámara', CAM, camOpen]].forEach(function(o){
-    const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.innerHTML = o[1]; b.setAttribute('aria-label', o[0]);
+    const b = document.createElement('button'); b.type = 'button'; b.className = 'opt'; b.innerHTML = o[1] + '<span>' + o[0] + '</span>';
     b.addEventListener('click', function(){ mdlClose(); o[2](); });
-    row.appendChild(b);
+    box.appendChild(b);
   });
   mdlOpen('Adjuntar', box, [{ l: 'Cancelar' }]);
 }
@@ -2048,7 +2027,7 @@ async function camOpen(){
   catch(e){ toast('No se pudo abrir la cámara. Revisa el permiso del navegador.'); return; }
   const box = document.createElement('div');
   const v = document.createElement('video'); v.autoplay = true; v.muted = true; v.playsInline = true; v.srcObject = st;
-  v.style.cssText = 'width:100%; border-radius:16px; background:#000; display:block;';
+  v.style.cssText = 'width:100%; border-radius:16px; background:var(--bg); display:block;';
   box.appendChild(v);
   mdlOpen('Cámara', box, [
     { l: 'Cancelar' },
